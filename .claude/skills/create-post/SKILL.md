@@ -43,7 +43,7 @@ Gib jedem Agenten **den Slot, das Format, die Vorgaben und die bisherigen Agente
 | 7 | `zr-07-copywriter` | Blöcke 1, 2 (inkl. Hand-off), 3 | Caption |
 | 8 | `zr-08-seo-specialist` | Block 7 | |
 | 9 | `zr-09-platform-optimizer` | Blöcke 1, 3 | |
-| 11 | `zr-11-manychat-texter` | Blöcke 1, 2, 3, 7 | **nur bei Pitch** |
+| 11 | `zr-11-manychat-texter` | – | **entfällt seit 20.11.2026**: die DMs kommen aus der festen Meta-Automation (`data/meta-automation.md`) |
 
 Meldet ein Agent `RÜCKFRAGE: …`, stoppe und frage Pamina (AskUserQuestion oder Text); erfinde nichts. Ist Pamina nicht erreichbar, nimm die sicherste Variante ohne persönliche Behauptung und markiere das im Post.
 

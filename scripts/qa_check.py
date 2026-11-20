@@ -503,7 +503,7 @@ def run_checks(text, args, slug):
         R.fail(g, f"Agent 1: 'Typ' muss Leuchtturm oder Spiegel sein (gefunden: {typ!r})")
     if ausr not in ("pitch", "nurture"):
         R.fail(g, f"Agent 1: 'Ausrichtung' muss Pitch oder Nurture sein (gefunden: {ausr!r})")
-    required = ["1", "2&3", "4", "5", "6", "7", "8", "9"] + (["11"] if pitch else []) + (["10"] if args.final else [])
+    required = ["1", "2&3", "4", "5", "6", "7", "8", "9"] + (["10"] if args.final else [])  # Agent 11 seit 20.11.2026 optional (Meta-Automation)
     for k in required:
         if k not in secs:
             R.fail(g, f"Abschnitt 'Agent {k}' fehlt")
@@ -649,8 +649,7 @@ def run_checks(text, args, slug):
                 R.warn(g, f"Keyword ist '{kw[0]}' statt Standard 'START' (nur auf Wunsch)")
             if "kommentiere" not in caption.lower():
                 R.fail(g, "CTA 'Kommentiere „START“ …' fehlt")
-        if "11" not in secs:
-            R.fail(g, "Agent 11 fehlt")
+        pass  # DM-Flow: feste Meta-Automation (data/meta-automation.md), Agent 11 optional
     else:
         g = R.group("Nurture korrekt: kein Pitch/Keyword/Manychat, Community-Frage am Ende")
         if kw or story_kw:

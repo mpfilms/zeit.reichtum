@@ -28,7 +28,7 @@ Diese Wörter dürfen NIEMALS im Text, On-Screen, in der Caption oder in DMs auf
 
 ## Angebot, Funnel und Wording
 - Wir sind eine ehrliche, transparente Affiliate-Partnerin. Story: Ausweg aus dem Mental Load gesucht, dieses System entdeckt, selbst angewendet, empfohlen aus Überzeugung.
-- **Funnel:** Nutzerin kommentiert Keyword (Standard: „START") → Manychat sendet 2-stufigen DM-Flow → Link zum kostenlosen Info-Video (Lead-Magnet).
+- **Funnel (seit 20.11.2026 über Meta statt Manychat):** Nutzerin kommentiert oder antwortet mit dem Keyword „START“ → die Meta-Inbox-Automation schickt eine feste Nachricht mit Link zum kostenlosen Info-Video und Affiliate-Hinweis (Texte in `data/meta-automation.md`, nicht pro Post). Agent 11 wird nicht mehr aufgerufen.
 - **Den Namen des Erstellers und den Kursnamen NIEMALS nennen** (Hooks, Captions, DMs). Stattdessen: „mein automatisiertes System", „der digitale Fahrplan, den ich nutze", „die Schritt-für-Schritt-Strategie, die mir geholfen hat", „mein digitales Nebeneinkommen". Statt „Workshop" schreibe „kostenloses Info-Video". (Die verbotenen Namen stehen in `data/forbidden-names.txt`.)
 - **Die 4 Kernargumente** fliessen natürlich ein: (1) radikal anfängerfreundlich, Schritt-für-Schritt in kurzen Videolektionen, (2) Start ohne eigenes Produkt, bewährte Produkte empfehlen, (3) aktive Community mit echten Erfolgen, (4) Faceless und KI-gestützt, automatisierte Reichweite über Instagram.
 - **Rechtliches:** Jede Caption beginnt mit der Kennzeichnung „Werbung 🤍“ (erste Zeile, sofort sichtbar) und endet mit dem Folge-Satz (Agent 7). Jede DM mit Link enthält einen Affiliate-Hinweis. Keine Einkommens- oder Zeitversprechen, die nicht belegbar sind.

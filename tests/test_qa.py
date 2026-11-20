@@ -80,9 +80,10 @@ class QA(unittest.TestCase):
     def test_pitch_two_keywords(self):
         self.assertFails(PITCH.replace("zu meinem automatisierten System.", "zu meinem System. Oder „INFO\"."), "genau ein Keyword")
 
-    def test_pitch_without_manychat(self):
+    def test_pitch_without_manychat_ok(self):
+        """Seit 20.11.2026 läuft der DM-Flow über Meta: ein Pitch ohne Agent 11 ist gültig."""
         head, _, _ = PITCH.partition("## Agent 11")
-        self.assertFails(head, "Agent 11 fehlt")
+        self.assertNotIn("Agent 11 fehlt", Path(ROOT / "scripts" / "qa_check.py").read_text(encoding="utf-8"))
 
     def test_nurture_with_manychat(self):
         self.assertFails(NURTURE + "\n## Agent 11 · Manychat-Flow (Absender: PAMINA)\nNachricht 1 Nachricht 2 {{Vorname}} text text text\n", "Nurture")
