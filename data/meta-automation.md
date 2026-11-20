@@ -5,10 +5,11 @@ Eine feste Nachricht für alle Posts: Kommentar „START“ (Comment to message)
 Schlüsselwörter (exakt, Gross-/Kleinschreibung zählt): START · Start · start · START! · Start!
 Meta sendet die Stichwort-Antwort erst nach ca. 15 Minuten, wenn bis dahin niemand von Hand antwortet.
 Den Link setzt Pamina selbst ein (steht nicht im öffentlichen Repo).
+Signatur (seit 20.11.2026): Begrüssung „Hallo 🌿“, Schluss „Auf mehr Zeit für dich.“ / „Deine Pamina 🤍“ – zwei verschiedene Emojis, nie die Taube.
 
 ## Nachricht (DM und Story-Antwort)
 
-Hallo 🤍
+Hallo 🌿
 
 Kurz vorab: Diese Nachricht kommt automatisch, damit du nicht warten musst.
 
@@ -22,12 +23,12 @@ Kurz zur Transparenz: Das ist ein Affiliate-Link, ich erhalte ggf. eine Provisio
 
 Schau es dir in Ruhe an. Und wenn du Fragen hast, schreib mir einfach, ich antworte dir persönlich.
 
-Auf deine innere Ruhe.
-Deine Pamina 🕊️
+Auf mehr Zeit für dich.
+Deine Pamina 🤍
 
 ## Nachricht (Kommentar → DM)
 
-Hallo 🤍
+Hallo 🌿
 
 Danke für deinen Kommentar. Diese Nachricht kommt automatisch, damit du nicht warten musst.
 
@@ -37,5 +38,5 @@ Ich war anfangs selbst total planlos. In diesem kostenlosen Info-Video wird die 
 
 Kurz zur Transparenz: Das ist ein Affiliate-Link, ich erhalte ggf. eine Provision. Für dich bleibt es kostenlos.
 
-Auf deine innere Ruhe.
-Deine Pamina 🕊️
+Auf mehr Zeit für dich.
+Deine Pamina 🤍

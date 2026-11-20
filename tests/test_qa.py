@@ -61,7 +61,7 @@ class QA(unittest.TestCase):
         self.assertFails(PITCH.replace("\nFolge mir, wenn du dir als Mama etwas Eigenes aufbauen möchtest.\n", "\n"), "Folge-Satz")
 
     def test_hashtag_block(self):
-        self.assertFails(PITCH.replace("System. 🕊️\n", "System. 🕊️\n\n#mama #geld #zeit\n"), "Hashtag-Block")
+        self.assertFails(PITCH.replace("System.\n", "System.\n\n#mama #geld #zeit\n"), "Hashtag-Block")
 
     def test_three_hashtags(self):
         self.assertFails(PITCH.replace("Pflichten,", "#Pflichten #Alltag,"), "Hashtags (max. 2)")

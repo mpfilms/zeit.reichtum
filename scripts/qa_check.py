@@ -782,7 +782,7 @@ def run_checks(text, args, slug):
             "automatisch": "Hinweis, dass die Nachricht automatisch ist",
             "Affiliate-Link, ich erhalte ggf. eine Provision. Für dich bleibt es kostenlos.": "Affiliate-Hinweis (wörtlich)",
             "Ich war anfangs selbst total planlos.": "Pflichtsatz 'Ich war anfangs selbst total planlos.'",
-            "Auf deine innere Ruhe.": "Abschluss 'Auf deine innere Ruhe.'",
+            "Auf mehr Zeit für dich.": "Abschluss 'Auf mehr Zeit für dich.'",
             "Deine Pamina 🤍": "Signatur 'Deine Pamina 🤍'",
             "Nachricht 1": "Block 'Nachricht 1'",
             "Nachricht 2": "Block 'Nachricht 2'",
