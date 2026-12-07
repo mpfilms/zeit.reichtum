@@ -25,7 +25,7 @@
 - [ ] Gewählte Variante in `render_reel.py` bzw. `publish.py` einbauen
 
 ## Offen
-- [ ] `data/forbidden-names.txt` füllen (Ersteller- und Kursnamen), sonst kann QA sie nicht prüfen
+- [x] Namensliste gefüllt, liegt privat in `data/private/forbidden-names.txt` (07.12.2026)
 - [ ] Wochen-Pools KW47/KW48 sind nicht angelegt; die Fotos kommen derzeit aus dem KW46-Pool und den eigenen Fotos
 - [ ] Ersatz für T04-R2 (schon veröffentlicht): Datei `output/T04-R2.md` bleibt als Archiv
 

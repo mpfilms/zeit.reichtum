@@ -29,11 +29,11 @@ def frontmatter(path):
     return fm, t[m.end():]
 
 
-# 11 getrennte Agenten
+# 11 getrennte Workflow-Agenten + Agent 12 (Hook-Scout, ausserhalb des Post-Workflows)
 EXPECTED = {
     1: "strategist", 2: "hook-quote", 3: "script", 4: "audio-mood", 5: "art-director",
     6: "prompt-engineer", 7: "copywriter", 8: "seo-specialist", 9: "platform-optimizer",
-    10: "quality-assurance", 11: "manychat-texter",
+    10: "quality-assurance", 11: "manychat-texter", 12: "hook-scout",
 }
 agent_names = []
 for n, slug in EXPECTED.items():
@@ -75,7 +75,7 @@ for must in ("start", "create-post", "content-plan", "quote-pack"):
 
 # Orchestrator ruft jeden Agenten auf (ausser 10 in der Tabelle, der separat steht)
 cp = skills.get("create-post", "")
-for name in agent_names:
+for name in [a for a in agent_names if a != "zr-12-hook-scout"]:  # Hook-Scout läuft separat
     if name not in cp:
         err(f"create-post verweist nicht auf {name}")
 
@@ -108,7 +108,7 @@ for ref in re.findall(r"(?m)^@(\S+)", cm):
         err(f"CLAUDE.md importiert fehlende Datei: {ref}")
 
 # Datendateien/Plan
-for f in ("data/quotes.md", "data/forbidden-names.txt", "data/content-plan.md", "data/prompt-history.jsonl"):
+for f in ("data/quotes.md", "data/forbidden-names.example.txt", "data/content-plan.md", "data/prompt-history.jsonl"):
     if not (ROOT / f).exists():
         err(f"Datei fehlt: {f}")
 

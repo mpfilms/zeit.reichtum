@@ -82,6 +82,14 @@ def strip_comments(t):
     return re.sub(r"<!--.*?-->", "", t, flags=re.S)
 
 
+NAMES_FILE = ROOT / "data" / "private" / "forbidden-names.txt"  # privat, nicht im Repo
+
+
+def name_in(name, low):
+    """Name als ganzes Wort (sonst trifft „TAC“ auch „Tacker“)."""
+    return re.search(r"(?<!\w)" + re.escape(name.lower()) + r"(?!\w)", low) is not None
+
+
 def lines_of(path):
     if not path.exists():
         return []
@@ -619,9 +627,9 @@ def run_checks(text, args, slug):
     g = R.group("Kein Name des Erstellers, kein Kursname")
     names = lines_of(Path(args.names))
     if not names:
-        R.warn(g, "data/forbidden-names.txt ist leer – Ersteller-/Kursname kann nicht geprüft werden")
+        R.warn(g, "data/private/forbidden-names.txt fehlt oder ist leer – Ersteller-/Kursname kann nicht geprüft werden")
     for n in names:
-        if n.lower() in low:
+        if name_in(n, low):
             R.fail(g, f"Verbotener Name '{n}' im Post")
     if re.search(r"oft werde ich gefragt|viele fragen mich|immer wieder werde ich gefragt", visible.lower()):
         R.fail(g, "„Oft werde ich gefragt“ o. ä. – noch fragt niemand; ehrlichen Einstieg aus data/wording.md nehmen")
@@ -916,7 +924,7 @@ def main():
     ap.add_argument("--log", action="store_true")
     ap.add_argument("--history", default=str(ROOT / "data" / "prompt-history.jsonl"))
     ap.add_argument("--slug")
-    ap.add_argument("--names", default=str(ROOT / "data" / "forbidden-names.txt"))
+    ap.add_argument("--names", default=str(NAMES_FILE))
     ap.add_argument("--week", action="store_true", help="Wochen-Datei (output/woche-<KW>.md) prüfen")
     ap.add_argument("--month", action="store_true", help="Monats-Videos (output/videos-<YYYY-MM>.md) prüfen")
     args = ap.parse_args()

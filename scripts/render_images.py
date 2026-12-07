@@ -744,7 +744,7 @@ def pool_bases(clean):
 
 # ---------- Ablauf ----------
 def qa_passed(path):
-    ns = argparse.Namespace(final=True, names=str(ROOT / "data" / "forbidden-names.txt"),
+    ns = argparse.Namespace(final=True, names=str(qa_check.NAMES_FILE),
                             history=str(ROOT / "data" / "prompt-history.jsonl"))
     R, *_ = qa_check.run_checks(path.read_text(encoding="utf-8"), ns, path.stem)
     return R.n_fail == 0

@@ -1,0 +1,4 @@
+# Vorlage. Die echte Liste liegt privat in data/private/forbidden-names.txt (nicht im Repo).
+# Namen, die NIEMALS im Content stehen dürfen (Name des Erstellers, Kursname, Produktname).
+# Eine Zeile pro Name oder Schreibweise, Gross-/Kleinschreibung egal, geprüft als ganzes Wort.
+# Zeilen mit # werden ignoriert.

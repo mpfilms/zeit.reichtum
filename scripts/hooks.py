@@ -103,8 +103,8 @@ def content_rules(text, label, fails, warns):
     for w in lines_of(ROOT / "data" / "blacklist.txt"):
         if w.lower() in low:
             fails.append(f"{label}: Blacklist-Wort '{w}'")
-    for n in lines_of(ROOT / "data" / "forbidden-names.txt"):
-        if n.lower() in low:
+    for n in lines_of(ROOT / "data" / "private" / "forbidden-names.txt"):
+        if re.search(r"(?<!\w)" + re.escape(n.lower()) + r"(?!\w)", low):
             fails.append(f"{label}: Verbotener Name (Ersteller/Kurs)")
     if re.search(r"stoi(sch|ker|zismus)", low):
         fails.append(f"{label}: 'stoisch/Stoiker' → Alltagssprache ('gelassen', 'alte Weisheit')")

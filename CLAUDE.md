@@ -19,7 +19,7 @@ Dieses Repo automatisiert den 11-Agenten-Workflow für den Instagram-Account **@
 - Slide-Design: ungerade Plan-Tage „glas“ (sehr transparente Karte), gerade Tage „ohne“ (Text direkt auf dem Foto); nie innerhalb eines Tages mischen.
 
 ## Harte Regeln (gelten für alle Agenten)
-1. Blacklist niemals verletzen. Kein Name des Erstellers, kein Kursname (`data/forbidden-names.txt`).
+1. Blacklist niemals verletzen. Kein Name des Erstellers, kein Kursname (privat in `data/private/forbidden-names.txt`, Vorlage `data/forbidden-names.example.txt`).
 2. Nichts erfinden: keine Zitate, keine Einkommens-/Mitgliederzahlen, keine unbelegbaren Zeit- oder Ergebnisversprechen, keine erfundenen persönlichen Rückblicke. Im Zweifel `RÜCKFRAGE:` an Pamina.
 3. Wörtliche Formeln (Abdunkelung) niemals umformulieren.
 4. Prüfen vor Behaupten: was nicht gelaufen ist (z. B. ein Check), wird nicht als bestanden gemeldet.
