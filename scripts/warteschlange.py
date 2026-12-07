@@ -11,7 +11,7 @@
 publish_queue an (sql/publish_queue.sql). `run` läuft in GitHub Actions (.github/workflows/publish.yml): holt fällige
 Zeilen, markiert sie atomar als „running“ (kein Doppelpost), veröffentlicht mit den Funktionen aus publish.py,
 löscht danach die Dateien. Fehler vor dem Posten werden bis zu 3 Mal wiederholt; schon veröffentlichte Ziele
-(Instagram/Facebook) werden bei einer Wiederholung übersprungen. Eingeplante Zeit älter als 3 Stunden = „verpasst“.
+(Instagram/Facebook) werden bei einer Wiederholung übersprungen. Eingeplante Zeit älter als 12 Stunden = „verpasst“.
 Gibt nie einen Schlüssel oder Token aus.
 """
 import argparse
@@ -35,7 +35,7 @@ except Exception:  # pragma: no cover
 
 TABLE = "publish_queue"
 MAX_VERSUCHE = 3
-VERPASST_STUNDEN = 3
+VERPASST_STUNDEN = 12  # GitHub startet geplante Läufe oft Stunden zu spät; lieber verspätet posten als gar nicht
 
 
 # ---------- Supabase REST ----------
@@ -103,13 +103,13 @@ def slots_of_day(datum):
 def prepare(slot, tmp):
     """Prüft die fertigen Dateien. Gibt (kind, [Pfade], Titelbild-Pfad) zurück."""
     d = ROOT / "output" / slot
-    if re.search(r"-R\d$", slot):
+    if re.search(r"-R\d$", slot) or (slot.startswith("ADHOC") and (d / "reel.mp4").exists()):
         v = d / "reel.mp4"
         publish.check_reel(v)
         c = d / "cover.jpg"
         cover = publish.to_jpeg(c, tmp, check_aspect=False)[0] if c.exists() else None
         return "reel", [v], cover
-    if re.search(r"-S[NPE]?$", slot):
+    if re.search(r"-S[NPEH]?$", slot):
         sv = sorted(d.glob("story-*.mp4"), key=lambda p: int(re.search(r"(\d+)", p.stem).group(1)))
         if sv:
             for v in sv:
@@ -182,8 +182,17 @@ def link_slide(slot, when):
 
 def cmd_add_tag(datum, targets, force):
     d = datetime.date.fromisoformat(datum)
-    fertig, fehlt = 0, []
+    fertig, fehlt, hand = 0, [], []
+    import plan
+    themen = {r["slot"]: r["thema"] for r in plan.parse_plan()}
     for slot, zeit in slots_of_day(d):
+        # Alle Storys postet Pamina selbst, damit Sticker (Link, Umfrage, Fragen, WhatsApp, DM) drauf können
+        # (Pamina, 2026-12-02; vorher nur Highlight-Storys, 2026-11-24). --force plant sie trotzdem ein.
+        th = themen.get(slot)
+        hl = plan.highlight_for(slot, None if th in (None, plan.NO_THEME) else th)
+        if plan.is_story(slot) and not force:
+            hand.append(f"{slot} ({zeit})" + (f" → Highlight {hl}" if hl and hl != "–" else ""))
+            continue
         try:
             if not (ROOT / "output" / f"{slot}.md").exists():
                 raise Fehler("Post-Datei fehlt")
@@ -194,6 +203,8 @@ def cmd_add_tag(datum, targets, force):
     print(f"\n{fertig} Post(s) für {d.strftime('%d.%m.%Y')} eingeplant.")
     for f in fehlt:
         print(f"  NICHT eingeplant: {f}")
+    for h in hand:
+        print(f"  VON HAND posten (mit Sticker): {h}")
     return 1 if fehlt else 0
 
 

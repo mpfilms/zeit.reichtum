@@ -15,6 +15,12 @@ medien/
   bildliste.jsonl                           alle Fotos mit Beschreibung und Verwendung
 ```
 
+## Eingang: `medien/neu/` (seit 05.12.2026)
+Alles Neue (Gemini-Fotos, Gemini-Videos, eigene Fotos und Videos) einfach mit dem Original-Dateinamen in `medien/neu/` legen.
+Claude sieht jede Datei an, ordnet sie dem passenden Prompt zu (Foto-ID der Woche bzw. Video-ID des Monats), benennt sie um
+und verschiebt sie in den richtigen Ordner. Die alten Namen stehen in `herkunft.txt` des Zielordners.
+Was nicht passt (Gesicht oder Profil sichtbar, Text im Bild), landet in `_aussortiert/`.
+
 - **Videos:** Monats-Videos genau wie die ID benennen (`2026-12-V01.mp4`). `python3 scripts/media.py monat-status` zeigt, was noch fehlt.
 - **Eigene Videos:** in `eigene-videos/` legen. Sie werden auf 9:16 zugeschnitten, die Metadaten (GPS = Wohnort) entfernt. Keine Gesichter von Kindern.
 - **Eigene Fotos:** in `eigene/` legen (JPEG oder HEIC). Claude sieht sie an, gibt ihnen einen sprechenden Namen

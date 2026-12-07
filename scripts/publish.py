@@ -398,7 +398,7 @@ def main():
     caption = read_caption(a.slot)
     tmp = Path(tempfile.mkdtemp(prefix="zr-publish-"))
     reel = bool(re.search(r"-R\d$", a.slot)) and not a.files
-    story = bool(re.search(r"-S[NPE]?$", a.slot))
+    story = bool(re.search(r"-S[NPEH]?$", a.slot))
     sv = sorted((ROOT / "output" / a.slot).glob("story-*.mp4"),
                 key=lambda p: int(re.search(r"(\d+)", p.stem).group(1))) if story and not a.files and not a.bilder else []
     jpgs, video, cover = [], None, None

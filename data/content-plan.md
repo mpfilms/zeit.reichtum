@@ -52,16 +52,16 @@ Einzelne Posts anfordern, z. B. „Reel 1 von Tag 5“ (Slot `T05-R1`), „Nurtu
 | T10-SN | Tag 10 · Mi · 08:30 | Story-Sequenz · Nurture | A) Erschöpfung am Morgen / Funktionieren-Müssen | Spiegel | Community-Einblick: was Frauen in der Community erleben | (offen) |
 | T10-K | Tag 10 · Mi · 12:30 | Karussell · Pitch | D) Der Ausbruch / Die Erkenntnis | Leuchtturm | – | (offen) |
 | T10-SP | Tag 10 · Mi · 20:30 | Story-Sequenz · Pitch | B) Mental Load / Gedanken am Abend | Leuchtturm | – | (offen) |
-| T11-R1 | Tag 11 · Do · 06:45 | Reel 1 · Pitch | B) Mental Load / Gedanken am Abend | Spiegel | – | (offen) |
+| T11-R1 | Tag 11 · Do · 06:45 | Reel 1 · Pitch | B) Mental Load / Gedanken am Abend | Spiegel | – | 20 Uhr: ‚Endlich Ruhe.‘ 20:05 Uhr: ‚Ich vermisse sie.‘ |
 | T11-SN | Tag 11 · Do · 08:30 | Story-Sequenz · Nurture | B) Mental Load / Gedanken am Abend | Leuchtturm | Highlight Über mich: wer hinter @zeit.reichtum steht, warum faceless, warum als Mama etwas Eigenes | (offen) |
 | T11-R2 | Tag 11 · Do · 20:00 | Reel 2 · Nurture | C) Fehlender Selbstwert | Leuchtturm | – | (offen) |
 | T11-SP | Tag 11 · Do · 20:30 | Story-Sequenz · Pitch | C) Fehlender Selbstwert | Spiegel | – | (offen) |
-| T12-R1 | Tag 12 · Fr · 06:45 | Reel 1 · Nurture | D) Der Ausbruch / Die Erkenntnis | Spiegel | – | (offen) |
+| T12-R1 | Tag 12 · Fr · 06:45 | Reel 1 · Nurture | D) Der Ausbruch / Die Erkenntnis | Spiegel | – | Reich ist vielleicht: um 15 Uhr einfach Zeit haben. |
 | T12-SN | Tag 12 · Fr · 08:30 | Story-Sequenz · Nurture | C) Fehlender Selbstwert | Spiegel | Q&A: Antworten auf eure Fragen | (offen) |
 | T12-R2 | Tag 12 · Fr · 20:00 | Reel 2 · Pitch | A) Erschöpfung am Morgen / Funktionieren-Müssen | Leuchtturm | – | (offen) |
 | T12-SP | Tag 12 · Fr · 20:30 | Story-Sequenz · Pitch | D) Der Ausbruch / Die Erkenntnis | Leuchtturm | – | (offen) |
-| T13-R1 | Tag 13 · Sa · 06:45 | Reel 1 · Pitch | B) Mental Load / Gedanken am Abend | Spiegel | – | (offen) |
-| T13-SN | Tag 13 · Sa · 08:30 | Story-Sequenz · Nurture | D) Der Ausbruch / Die Erkenntnis | Leuchtturm | – | (offen) |
+| T13-R1 | Tag 13 · Sa · 06:45 | Reel 1 · Pitch | B) Mental Load / Gedanken am Abend | Spiegel | – | Küche still, Kinder im Bett, dein Kopf schreibt weiter Listen. Nicht du versagst, dein Nervensystem kennt keinen Feierabend. |
+| T13-SN | Tag 13 · Sa · 08:30 | Story-Sequenz · Nurture | D) Der Ausbruch / Die Erkenntnis | Leuchtturm | Highlight Ehrlich: was ein Affiliate-Link ist, warum „Werbung“ dasteht, was ich davon habe | (offen) |
 | T13-K | Tag 13 · Sa · 12:30 | Karussell · Nurture | A) Erschöpfung am Morgen / Funktionieren-Müssen | Spiegel | Q&A oder Mythos aufklären (z. B. „Ist das ein Schneeballsystem?“, „Brauche ich viele Follower?“, „Muss ich mein Gesicht zeigen?“) | (offen) |
 | T13-SE | Tag 13 · Sa · 18:30 | Story-Erfolg · Erfolg | – | Community | – | (offen) |
 | T13-SP | Tag 13 · Sa · 20:30 | Story-Sequenz · Pitch | A) Erschöpfung am Morgen / Funktionieren-Müssen | Spiegel | – | (offen) |

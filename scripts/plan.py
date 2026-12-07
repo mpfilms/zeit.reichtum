@@ -57,7 +57,7 @@ STORY_NURTURE_TIME = "08:30"
 STORY_PITCH_TIME = "20:30"
 STORY_ERFOLG_TIME = "18:30"
 ERFOLG_WEEKDAYS = {1, 5}      # Dienstag, Samstag (0 = Montag)
-STORY_RE = re.compile(r"-S[NPE]?$")
+STORY_RE = re.compile(r"-S[NPEH]?$")
 
 
 def slide_design(day):

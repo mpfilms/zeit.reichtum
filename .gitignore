@@ -19,3 +19,27 @@ medien/*
 # erzeugte Videos und Vorschauen (gross, jederzeit neu renderbar)
 output/**/*.mp4
 output/_vorschau/
+
+# Audio, Video, PDFs ausserhalb von medien/ (gross bzw. lizenziert, nie ins öffentliche Repo)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.mov
+*.m4v
+*.pdf
+
+# Claude-Exporte und lokale Übergabe-Notizen (enthalten interne Namen)
+Claude outputs/
+PROJEKT-ERKENNTNISSE.md
+
+# Hook-Recherche: 1:1 abgeschriebene Hooks fremder Accounts – nur lokal
+output/hook-recherche-*
+
+# Python- und Editor-Reste
+.venv/
+venv/
+.pytest_cache/
+*.log
+.vscode/
+.idea/

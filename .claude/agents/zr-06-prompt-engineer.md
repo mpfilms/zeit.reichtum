@@ -30,7 +30,7 @@ Alles, was hängt, braucht im Prompt eine **sichtbare, benannte Aufhängung**, s
 `scripts/qa_check.py` warnt, wenn ein Satz mit „hang/hanging/swing“ keine Aufhängung nennt.
 
 ## Midjourney-Prompt (Englisch)
-- **Die Frau:** Wo es zur Szene passt (etwa jedes 2. Motiv, nie beide Karussell-Fotos eines Tages), darf die wiederkehrende Frau vorkommen – immer dieselbe, **nur von hinten**, Beschreibung wörtlich: `the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair, slim build of average height; her face is never visible, no profile, she is turned away from the camera`. Die **Kleidung darf variieren** – direkt nach der Beschreibung nennen (z. B. „, wearing an oatmeal linen shirt“), Erdtöne, keine Logos, keine grellen Muster. Sie darf etwas tun (Tee halten, aus dem Fenster schauen, schreiben, am Strand gehen); ihre Hände dürfen dabei sichtbar sein, nie ihr Gesicht. Sonst „No people“. Keine weiteren Personen, keine Kinder.
+- **Die Frau:** Wo es zur Szene passt (etwa jedes 2. Motiv, nie beide Karussell-Fotos eines Tages), darf die wiederkehrende Frau vorkommen – immer dieselbe, **nur von hinten**, Beschreibung wörtlich: `the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair with warm light-brown highlights and a center part, slim build of average height, no glasses; her face is never visible, no profile, she is turned away from the camera`. Die **Kleidung darf variieren** – direkt nach der Beschreibung nennen (z. B. „, wearing an oatmeal linen shirt“), Erdtöne, keine Logos, keine grellen Muster. Sie darf etwas tun (Tee halten, aus dem Fenster schauen, schreiben, am Strand gehen); ihre Hände dürfen dabei sichtbar sein, nie ihr Gesicht. Sonst „No people“. Keine weiteren Personen, keine Kinder.
 - Jeder Prompt enthält wörtlich **„no text, no logos“**.
 - 9:16, **Auflösung immer nennen** („high resolution, 1080x1920 or larger“ im Beschreibungstext, vor der Formel), **extrem viel Negative Space in der Bildmitte und oben** für den Text, **keine Menschen ausser der Frau von hinten** (siehe oben; nie Gesichter), Slow-Life-Ästhetik, Erdtöne (Beige, Salbeigrün, warmes Braun), Objekte im unteren Drittel.
 - **Am Ende des Beschreibungstexts, VOR den Parametern, steht wörtlich:**
@@ -110,16 +110,22 @@ Du bekommst den Monat, die 18 Video-IDs mit Fokus und Agent 5s Monats-Szenenplan
 3. **Stoff-Farbe:** …
 4. **Kamera/Bewegung:** statische Kamera; was sich bewegt (Dampf, Vorhang, Schatten …)
 - **Ort/Szene:** … (aus Agent 5)
+- **Hintergrund:** … (aus Agent 5)
 - **Motiv:** … (aus Agent 5)
 - **Geräusch:** … (aus Agent 5)
 - **Dateiname:** 2026-12-V01
 ```
-<Text-to-Video-Prompt (Englisch): vollständige Szene – Ort, Licht, Requisit, Stoff/Farbe, Erdtöne, keine Menschen ausser ggf. der Frau von hinten (wörtliche Beschreibung), no text, no logos, viel ruhige Fläche oben und in der Mitte für Text, subtile Bewegung nur bei Motiv-Elementen, 8 seconds, vertical 9:16, 1080x1920 resolution (Full HD); dann ein Satz zum Ton: "Ambient sound only: …, no music, no voices."; endet wörtlich mit der Video-Formel>
+<Text-to-Video-Prompt (Englisch): beginnt wörtlich mit dem Einzelvideo-Satz (siehe unten); dann vollständige Szene inkl. eines eigenen Satzes zum Hintergrund („In the background: …“, aus Agent 5) – Ort, Licht, Requisit, Stoff/Farbe, Erdtöne, keine Menschen ausser ggf. der Frau von hinten (wörtliche Beschreibung), no text, no logos, viel ruhige Fläche oben und in der Mitte für Text, subtile Bewegung nur bei Motiv-Elementen, 8 seconds, vertical 9:16, 1080x1920 resolution (Full HD); dann ein Satz zum Ton: "Ambient sound only: …, no music, no voices."; endet wörtlich mit der Video-Formel>
 ```
 ````
 - Licht, Requisit und Stoff-Farbe möglichst nicht doppelt im Monat (die Prüfung warnt), Ort höchstens zweimal (Fehler).
 - Text-to-Video ohne Startbild (Pamina erzeugt die Videos in ihrer App). Keine Uhren mit lesbarer Zeit, kein Text, keine Schrift im Bild – die Videos werden auch gespiegelt verwendet.
 - Keine Midjourney-Parameter. Die Video-Formel steht wörtlich ganz am Ende (nach dem Ton-Satz).
+- **Einzelvideo-Satz** – jeder Monats-Prompt beginnt wörtlich (Zeichen für Zeichen) mit:
+  > Create one new, standalone 8-second video clip from scratch. This is not a continuation or extension of any earlier video in this chat; do not reuse any earlier clip, scene, room or background.
+
+  Grund: Gemini hängt sonst im selben Chat das neue Video an das vorherige an (10 s → 20 s) und übernimmt dessen Raum.
+- **Hintergrund:** Jeder Prompt beschreibt den Hintergrund aus Agent 5 konkret (Wand, Fenster/Ausblick, Möbel) in einem eigenen Satz „In the background: …“. Kein Hintergrund doppelt im Monat; eine Tür höchstens in einem Video des Monats.
 
 ## Pool-Modus (Skill `create-post`, Woche vorbereitet)
 Du bekommst die Pool-IDs (Ausgabe von `media.py pick`) und den Pfad der Wochen-Datei `output/woche-<KW>.md`. Lies dort die Abschnitte dieser IDs und **übernimm die Prompts wörtlich** (nichts ändern, Formel bleibt). Ausgabe:

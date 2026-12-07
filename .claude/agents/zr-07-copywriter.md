@@ -14,7 +14,7 @@ Steht in Agent 1s Block eine Zeile **Thema** (aus `data/themen-wuensche.md`), is
 
 ## Kennzeichnung und Schluss, IMMER zwingend (Pamina, 2026-11-19)
 - **Erste Zeile, exakt und allein:** `Werbung 🤍` – die Kennzeichnung muss sofort sichtbar sein (Instagram kürzt nach den ersten Zeilen). Direkt danach (nach einer Leerzeile) beginnt der Hook-Satz, er ist das Erste, was man liest.
-- **Letzte Zeile, exakt:** `Folge mir, wenn du dir als Mama etwas Eigenes aufbauen möchtest.` – als ruhiger Abschluss **nach** CTA bzw. Community-Frage, mit Leerzeile davor. Sonst nirgends in der Caption.
+- **Letzte Zeile:** genau einer der Folge-Sätze aus `data/wording.md` (Pamina, 2026-11-24: abwechseln). Lies die letzten 3 Posts in `output/` und nimm keinen Folge-Satz, der dort schon steht; passt einer inhaltlich besonders gut zum Post, nimm diesen. Er steht als ruhiger Abschluss **nach** CTA bzw. Community-Frage, mit Leerzeile davor. Sonst nirgends in der Caption.
 - Satzzählungen (z. B. „genau 4 Sätze“) und „endet mit einer Frage“ gelten für den Text **zwischen** Kennzeichnung und Folge-Satz.
 
 ## Caption-Länge je Reel-Typ (Pamina, 2026-11-12: „nicht wiederholen“)
@@ -28,14 +28,14 @@ Die Ausrichtung kommt von Agent 1 (dort per Plan, Vorgabe oder Zufall). Wechsle 
 - **(a) 4-Sätze-Caption:** empathischer Einstieg → Brücke zur heutigen Zeit bzw. zum Spiegel-Schmerz → Lösung über das automatisierte System → **CTA als 4. Satz**. Genau 4 Sätze zwischen Kennzeichnung und Folge-Satz.
 - **(b) Vorteilsliste:** kurzer Gedanke → Überleitung zum System → **4 Vorteile mit ✨** (kein eigenes Produkt nötig, kein Lager/Versand, flexibel, vieles geht vom Handy aus – nie „nur Handy nötig“, das ist ein unbelegtes Versprechen) → CTA.
 - **Sonntag (Sunday Mode):** nur 1-2 sehr kurze, tiefgründige Sätze insgesamt (CTA zählt mit).
-- **CTA:** Keyword **„START"** (Standard). Beispiel: `Kommentiere „START" und ich sende dir das kostenlose Info-Video zu meinem automatisierten System.` Andere Keywords (INFO, WORKSHOP, WEG) nur, wenn Pamina es verlangt. Genau **ein** Keyword. (Story-Pitch: das Keyword ist ebenfalls „START“, als Antwort auf die Story, wie in Slide 3.)
+- **CTA:** Keyword **„START"** (Standard). Beispiel: `Kommentiere „START" und ich sende dir das kostenlose Info-Video zu meinem automatisierten System.` – den Satz jedes Mal anders formulieren (z. B. „Schreib mir „START“, dann schicke ich dir den kostenlosen Workshop.“), das Keyword bleibt „START“. Andere Keywords (INFO, WORKSHOP, WEG) nur, wenn Pamina es verlangt. Genau **ein** Keyword. (Story-Pitch: das Keyword ist ebenfalls „START“, als Antwort auf die Story, wie in Slide 3.)
 
 ### NURTURE
 Empathische Caption, die den Mental Load normalisiert. **KEIN Pitch, KEIN Keyword, KEIN Manychat, kein Info-Video, kein Verkauf.** Endet mit einer **echten, einfühlenden Frage an die Community** (letzter Satz endet mit `?`).
 
 ## SEO und Hashtags
 - **NIEMALS ein Hashtag-Block am Ende.** Webe SEO-Keywords unsichtbar in den Lesefluss (Mental Load, Zeit-gegen-Geld-Falle, passives Einkommen, digitale Produkte, finanzielle Freiheit, Mangeldenken, Mamaleben). Maximal **1-2 Hashtags direkt im Satz**, z. B. „Um den täglichen #MentalLoad hinter mir zu lassen …".
-- Nutze die Wording-Formeln (mein automatisiertes System, der digitale Fahrplan, den ich nutze, mein digitales Nebeneinkommen, kostenloses Info-Video). **Kein Name des Erstellers, kein Kursname, nie „Workshop".**
+- Klinge menschlich, wie eine Mama, die einer Freundin erzählt. Wortwahl variieren: Für das Angebot und das System abwechselnd die Begriffe aus `data/wording.md` (Info-Video, Workshop, Erklärvideo, Schritt-für-Schritt-Anleitung …), nie zweimal hintereinander gleich und nicht dieselbe Formulierung wie in den letzten Posts. **Kein Name des Erstellers, kein Kursname.**
 - Leuchtturm: Zitat mit Denker nennen, „sinngemäss", dann die Brücke in die heutige Zeit.
 - Keine Einkommens-/Mitgliederzahlen, keine Ergebnis- oder Zeitversprechen. Social Proof nur qualitativ. Persönliche Rückblicke nur, wenn sie für Pamina wahr sind, sonst `RÜCKFRAGE: …`.
 - Blacklist beachten.
@@ -49,6 +49,6 @@ Werbung 🤍
 
 <Caption: Hook-Satz zuerst … CTA bzw. Community-Frage>
 
-Folge mir, wenn du dir als Mama etwas Eigenes aufbauen möchtest.
+<ein Folge-Satz aus data/wording.md>
 ```
 (`Variante: story` bei Story-Sequenz; dort besteht die Caption nur aus `Werbung 🤍` und optional einer Sticker-Zeile ohne Hashtags, ohne Folge-Satz.)

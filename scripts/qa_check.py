@@ -21,6 +21,20 @@ ROOT = Path(__file__).resolve().parent.parent
 # Kennzeichnung vorne (muss sofort sichtbar sein), Folge-Satz als Abschluss am Ende (Pamina, 2026-11-19)
 HEADER = "Werbung 🤍"
 FOOTER = "Folge mir, wenn du dir als Mama etwas Eigenes aufbauen möchtest."
+
+
+def load_footers():
+    """Erlaubte Folge-Sätze aus data/wording.md (Pamina, 2026-11-24: Folge-Satz variieren)."""
+    p = ROOT / "data" / "wording.md"
+    out = []
+    if p.exists():
+        for l in p.read_text(encoding="utf-8").splitlines():
+            if l.startswith("- Folge mir"):
+                out.append(l[2:].strip())
+    return out or [FOOTER]
+
+
+FOOTERS = load_footers()
 IMG_FORMULA = (
     "Slightly underexposed by 10-15%, subtle dark cinematic color grading, muted and dimmed natural "
     "lighting, soft natural vignette, optimized for white text overlay. The earthy tones remain warm "
@@ -32,11 +46,30 @@ VID_FORMULA = (
 )
 PARAMS = "--ar 9:16 --style raw --v 6.1"
 # Die wiederkehrende Frau („die Frau“): immer dieselbe, immer von hinten. Wörtlich in Foto-/Video-Prompts.
+# Seit 2026-12-05 nach Paminas Referenzfotos (warme hellere Strähnen, Mittelscheitel, ohne Brille); ältere Fassungen
+# (FIGURE_OLD) gilt nur noch für bereits erstellte Posts und erzeugt eine Warnung.
 FIGURE = (
-    "the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair, "
-    "slim build of average height; her face is never visible, "
+    "the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair with warm "
+    "light-brown highlights and a center part, slim build of average height, no glasses; her face is never visible, "
     "no profile, she is turned away from the camera"
 )
+# Ältere Fassungen (nur Warnung): bis 04.12.2026 ohne Strähnen, 05.12.2026 kurz mit runder Brille
+FIGURE_OLD = (
+    "the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair, "
+    "slim build of average height; her face is never visible, "
+    "no profile, she is turned away from the camera",
+    "the same woman, seen only from behind: fair skin, shoulder-length straight medium-brown hair with warm "
+    "light-brown highlights and a center part, slim build of average height, thin round glasses with light "
+    "rose-tortoiseshell frames (only the temple arms visible from behind); her face is never visible, "
+    "no profile, she is turned away from the camera",
+)
+FIGURE_ALT = FIGURE_OLD[0]
+
+
+def strip_figures(low):
+    for f in (FIGURE,) + FIGURE_OLD:
+        low = low.replace(f.lower(), "")
+    return low
 NO_TEXT = "no text, no logos"
 ORDER = ["1", "2&3", "4", "5", "6", "7", "8", "9", "10", "11"]
 VAR_NAMES = ["Licht/Tageszeit", "Requisit", "Stoff-Farbe", "Kamera/Bewegung"]
@@ -204,8 +237,8 @@ def people_words(p):
     """Verbotene Menschen-Wörter. Mit der wörtlichen FIGURE-Beschreibung sind „woman“, „her hands“ erlaubt,
     Gesichter, Kinder und weitere Personen nie."""
     low = p.lower()
-    figure = FIGURE.lower() in low
-    pre = low.replace(FIGURE.lower(), "")
+    figure = any(f.lower() in low for f in (FIGURE,) + FIGURE_OLD)
+    pre = strip_figures(low)
     pre = re.sub(r"\b(no|without|zero)\s+(other\s+)?(people|persons?|humans?|figures?|hands?|faces?|body\s+parts?)\b",
                  "", pre)
     pre = re.sub(r"\bface[\s-](up|down)\b", "", pre)  # „lies face up“ = aufgeschlagen, kein Gesicht
@@ -219,8 +252,11 @@ def people_words(p):
 
 def check_figure_and_text(R, g, p, label, strict):
     low = p.lower()
-    if re.search(r"\bwoman\b", low.replace(FIGURE.lower(), "")) and FIGURE.lower() not in low:
+    has_new, has_old = FIGURE.lower() in low, any(f.lower() in low for f in FIGURE_OLD)
+    if re.search(r"\bwoman\b", strip_figures(low)) and not (has_new or has_old):
         R.fail(g, f"{label}Frau im Prompt ohne die wörtliche Beschreibung (immer dieselbe Frau, von hinten, Kleidung frei)")
+    elif has_old and not has_new:
+        R.warn(g, f"{label}alte Frau-Beschreibung – seit 05.12.2026 gilt die neue (Strähnen, Mittelscheitel, ohne Brille)")
     if NO_TEXT not in low:
         (R.fail if strict else R.warn)(g, f"{label}'{NO_TEXT}' fehlt im Prompt")
 
@@ -346,6 +382,12 @@ def run_week_checks(text, args):
 
 
 # ---------- Monats-Videos (output/videos-<YYYY-MM>.md) ----------
+# Lernregel 2026-11-21: Gemini haengt im selben Chat sonst das neue Video an das alte an.
+VID_STANDALONE = (
+    "Create one new, standalone 8-second video clip from scratch. This is not a continuation "
+    "or extension of any earlier video in this chat; do not reuse any earlier clip, scene, room or background."
+)
+DOOR_RE = re.compile(r"\b(door|doorway|hallway|corridor)s?\b", re.I)
 MONTH_HEAD = re.compile(r"(?m)^### +(\S+) · Video · Fokus ([A-DS])\s*$")
 
 
@@ -361,6 +403,7 @@ def parse_month(text):
         items.append({
             "id": h.group(1), "art": "video", "fokus": h.group(2), "vars": parse_vars(body),
             "ort": field(body, "Ort/Szene"), "motiv": field(body, "Motiv"),
+            "hintergrund": field(body, "Hintergrund"),
             "datei": (field(body, "Dateiname") or "").strip().strip("`"),
             "prompt": codes[0].strip() if len(codes) == 1 else None, "n_codes": len(codes),
         })
@@ -398,6 +441,8 @@ def run_month_checks(text, args):
             R.fail(g, f"{lab}Variablen fehlen: {miss}")
         if not it["ort"]:
             R.fail(g, f"{lab}'- **Ort/Szene:**' fehlt")
+        if not it["hintergrund"]:
+            R.fail(g, f"{lab}'- **Hintergrund:**' fehlt (jedes Video braucht einen eigenen Hintergrund)")
         if it["datei"] != it["id"]:
             R.fail(g, f"{lab}Dateiname muss die ID sein ({it['id']}), gefunden: {it['datei']!r}")
         if it["n_codes"] != 1:
@@ -406,6 +451,10 @@ def run_month_checks(text, args):
         if "--ar" in it["prompt"]:
             R.fail(g, f"{lab}Video-Prompt enthält Midjourney-Parameter")
         check_video_prompt(R, g, it["prompt"], lab, strict=True)
+        if not it["prompt"].startswith(VID_STANDALONE):
+            R.fail(g, f"{lab}Prompt muss wörtlich mit dem Einzelvideo-Satz beginnen ({VID_STANDALONE[:40]}…)")
+        if "In the background:" not in it["prompt"]:
+            R.fail(g, f"{lab}Satz 'In the background: …' fehlt im Prompt")
         if not re.search(r"1080\s*[x×]\s*1920", it["prompt"]):
             R.fail(g, f"{lab}Auflösung fehlt – Video-Prompt muss '1080x1920' (Full HD, 9:16) nennen")
         if people_words(it["prompt"]):
@@ -421,6 +470,17 @@ def run_month_checks(text, args):
     for o, ids in orte.items():
         if len(ids) > 2:
             R.fail(g, f"Ort {o!r} {len(ids)}× ({', '.join(ids)}) – höchstens 2× pro Monat")
+    hg = {}
+    for it in items:
+        if it.get("hintergrund"):
+            hg.setdefault(norm(it["hintergrund"]), []).append(it["id"])
+    for h, ids in hg.items():
+        if len(ids) > 1:
+            R.fail(g, f"Hintergrund doppelt ({', '.join(ids)}): {h!r}")
+    doors = [it["id"] for it in items if it["prompt"] and DOOR_RE.search(
+        it["prompt"].replace(VID_STANDALONE, ""))]
+    if len(doors) > 1:
+        R.fail(g, f"Tür/Flur in {len(doors)} Videos ({', '.join(doors)}) – höchstens 1× pro Monat")
     seen = {}
     for it in items:
         for name in VAR_NAMES[:3]:
@@ -494,6 +554,9 @@ def run_checks(text, args, slug):
     ausr = (field(s1, "Ausrichtung") or "").strip().lower()
     sunday = (field(s1, "Sunday Mode") or "").lower().startswith("ja")
     pitch = ausr == "pitch"
+    # Highlight-Sequenz, die Pamina von Hand hochlädt (Slot -SH, seit 06.12.2026; auch -SP mit mehr als 3 Slides):
+    # fester Text aus output/highlight-basis-2026-12.md, 2-6 Slides, Einstieg darf länger sein
+    highlight = fmt == "story" and (slug.endswith("-SH") or (slug.endswith("-SP") and len(re.findall(r"\*\*Slide \d", text)) > 3))
 
     # 1 Aufbau
     g = R.group("Aufbau, Reihenfolge und Festlegungen (Format, Typ, Ausrichtung) korrekt")
@@ -560,8 +623,8 @@ def run_checks(text, args, slug):
     for n in names:
         if n.lower() in low:
             R.fail(g, f"Verbotener Name '{n}' im Post")
-    if re.search(r"\bworkshop\b", low):
-        R.warn(g, "Wort 'Workshop' gefunden – stattdessen 'kostenloses Info-Video' schreiben")
+    if re.search(r"oft werde ich gefragt|viele fragen mich|immer wieder werde ich gefragt", visible.lower()):
+        R.fail(g, "„Oft werde ich gefragt“ o. ä. – noch fragt niemand; ehrlichen Einstieg aus data/wording.md nehmen")
 
     # Caption
     s7 = clean.get("7", "")
@@ -575,12 +638,13 @@ def run_checks(text, args, slug):
     elif not cap_lines or cap_lines[0] != HEADER:
         R.fail(g, f"Erste Caption-Zeile ist nicht exakt die Kennzeichnung {HEADER!r}: {cap_lines[:1]}")
     if cm and fmt != "story":
-        if not cap_lines or cap_lines[-1] != FOOTER:
-            R.fail(g, f"Letzte Caption-Zeile ist nicht exakt der Folge-Satz {FOOTER!r}: {cap_lines[-1:]}")
-        else:  # ab hier wird der Inhalt ohne den festen Schluss geprüft (CTA/Frage stehen davor)
+        if not cap_lines or cap_lines[-1] not in FOOTERS:
+            R.fail(g, f"Letzte Caption-Zeile ist keiner der Folge-Sätze aus data/wording.md: {cap_lines[-1:]}")
+        else:  # ab hier wird der Inhalt ohne den Schluss geprüft (CTA/Frage stehen davor)
+            used = cap_lines[-1]
             cap_lines = cap_lines[:-1]
-            caption = caption.rstrip()[: -len(FOOTER)].rstrip()
-    if FOOTER in caption:
+            caption = caption.rstrip()[: -len(used)].rstrip()
+    if any(f in caption for f in FOOTERS):
         R.fail(g, "Folge-Satz steht mitten in der Caption (gehört nur ans Ende)")
 
     g = R.group("Kein Hashtag-Block, höchstens 2 Hashtags direkt im Satz")
@@ -602,7 +666,9 @@ def run_checks(text, args, slug):
         R.fail(g, "Hook (Einblendung 1 / Slide 1) nicht gefunden")
     else:
         n = len(sentences(hm.group(1)))
-        if n > 2:
+        if n > 2 and highlight:
+            R.warn(g, f"Highlight-Sequenz: Einstieg hat {n} Sätze (fester Text aus der Highlight-Basis)")
+        elif n > 2:
             R.fail(g, f"Hook hat {n} Sätze (max. 2)")
     n_ein = len(re.findall(r"\*\*Einblendung \d", s23))
     n_sl = len(re.findall(r"\*\*Slide \d", s23))
@@ -610,13 +676,17 @@ def run_checks(text, args, slug):
         if not 2 <= n_ein <= 3:
             R.fail(g, f"Reel braucht 2-3 Einblendungen (gefunden: {n_ein})")
         lm = list(re.finditer(r"\*\*Einblendung \d[^\n]*\n(.+?)(?=\n\s*\n|\Z)", s23, re.S))
-        if lm and "caption" not in lm[-1].group(1).lower():
-            R.fail(g, "Letzte Einblendung verweist nicht auf die Caption")
+        # Letzte Einblendung: Verweis auf die Caption ODER (Neustart 2026-12-02) eine leichte Reaktions-Einladung
+        last = lm[-1].group(1).lower() if lm else ""
+        if lm and "caption" not in last and not re.search(r"kommentar|schreib|schick|speicher|teil|\?", last):
+            R.fail(g, "Letzte Einblendung verweist weder auf die Caption noch lädt sie zu einer Reaktion ein")
     elif fmt == "karussell":
         if not 4 <= n_sl <= 8:
             R.fail(g, f"Karussell braucht 4-8 Slides (gefunden: {n_sl})")
     elif fmt == "story":
-        if n_sl != 3:
+        if highlight and not 2 <= n_sl <= 6:
+            R.fail(g, f"Highlight-Sequenz braucht 2-6 Slides (gefunden: {n_sl})")
+        elif not highlight and n_sl != 3:
             R.fail(g, f"Story-Sequenz braucht genau 3 Slides (gefunden: {n_sl})")
 
     g = R.group("Zitat mit Quelle zugeordnet und als sinngemäss markiert" if typ == "Leuchtturm"
@@ -634,7 +704,8 @@ def run_checks(text, args, slug):
 
     # Pitch / Nurture
     kw = re.findall(r'[„"“]([A-ZÄÖÜ]{3,})[“"”]', caption)
-    story_kw = re.findall(r"Antworte mit\s+[„\"“]?([A-ZÄÖÜ]{3,})", s23)
+    # Wortlaut darf variieren (Pamina, 2026-11-24): „Antworte mit …“, „Antworte auf diese Story mit …“, „Schreib mir … als Antwort“
+    story_kw = re.findall(r"(?:[Aa]ntworte|[Ss]chreib mir)\b[^\n„\"“]{0,40}?(?:mit\s+)?[„\"“]([A-ZÄÖÜ]{3,})[“\"”]", s23)
     if pitch:
         g = R.group("Pitch korrekt: genau ein Keyword, CTA vorhanden, Manychat-Flow vorhanden")
         if fmt == "story":
@@ -647,8 +718,8 @@ def run_checks(text, args, slug):
                 R.fail(g, f"Pitch braucht genau ein Keyword in Anführungszeichen (gefunden: {kw})")
             elif kw[0] != "START":
                 R.warn(g, f"Keyword ist '{kw[0]}' statt Standard 'START' (nur auf Wunsch)")
-            if "kommentiere" not in caption.lower():
-                R.fail(g, "CTA 'Kommentiere „START“ …' fehlt")
+            if not re.search(r"kommentier|in die kommentare", caption.lower()):  # Wortlaut variiert (2026-11-24)
+                R.fail(g, "CTA 'Kommentiere „START“ …' (oder „… in die Kommentare“) fehlt")
         pass  # DM-Flow: feste Meta-Automation (data/meta-automation.md), Agent 11 optional
     else:
         g = R.group("Nurture korrekt: kein Pitch/Keyword/Manychat, Community-Frage am Ende")
@@ -656,8 +727,8 @@ def run_checks(text, args, slug):
             R.fail(g, f"Nurture enthält ein Keyword: {kw or story_kw}")
         if "kommentiere" in caption.lower():
             R.fail(g, "Nurture enthält einen Kommentiere-CTA")
-        if re.search(r"info-video|affiliate|automatisierte(s|n)? system", caption, re.I):
-            R.fail(g, "Nurture-Caption enthält Pitch-Sprache (Info-Video/System/Affiliate)")
+        if re.search(r"info-video|workshop|erklärvideo|affiliate|automatisierte(s|n)? system", caption, re.I):
+            R.fail(g, "Nurture-Caption enthält Pitch-Sprache (Info-Video/Workshop/Erklärvideo/System/Affiliate)")
         if fmt != "story" and not re.search(r"\?[^\w]*$", caption.rstrip()):
             R.fail(g, "Nurture-Caption endet nicht mit einer Community-Frage (…?)")
 
@@ -682,7 +753,7 @@ def run_checks(text, args, slug):
         elif pitch and variant.startswith("a") and not sunday:
             if ns != 4:
                 R.fail(g, f"Variante a = 4-Sätze-Caption, gefunden: {ns} Sätze")
-            elif "kommentiere" not in sentences(body_text)[3].lower():
+            elif not re.search(r"kommentier|in die kommentare", sentences(body_text)[3].lower()):
                 R.fail(g, "Variante a: der CTA muss der 4. Satz sein")
         elif pitch and variant.startswith("b") and not sunday:
             nb = sum(1 for l in body if l.startswith("✨"))
@@ -720,7 +791,8 @@ def run_checks(text, args, slug):
     motion = [b for b in blocks if "--ar" not in b]
     pool = [x.strip() for x in re.split(r"[,;]", field(s6, "Pool") or "") if x.strip()]
     g = R.group("Abdunkelungs-Formeln wörtlich, Bild-Formel vor den Parametern, Video-Formel am Ende")
-    if not mj and not (pool and fmt in ("reel", "story")):
+    no_prompt = bool(pool) and "kein prompt hinterlegt" in s6.lower()  # Zusatzfotos/-videos ohne Prompt
+    if not mj and not (pool and (fmt in ("reel", "story") or no_prompt)):
         R.fail(g, "Midjourney-Prompt (Codeblock mit --ar) fehlt")
     for p in mj:
         check_image_prompt(R, g, p, fire_strict=not pool)
@@ -735,7 +807,7 @@ def run_checks(text, args, slug):
         # Medien aus dem Wochen-Pool: Prompts sind schon in der Wochen-Datei geprüft und geloggt
         g = R.group("Wochen-Pool: Medien-IDs angegeben, Karussell mit zwei verschiedenen Fotos")
         vars_ = {}
-        if fmt == "karussell" and (len(set(pool)) < 2 or len(mj) < 2):
+        if fmt == "karussell" and (len(set(pool)) < 2 or (len(mj) < 2 and not no_prompt)):
             R.fail(g, f"Karussell braucht zwei verschiedene Pool-Fotos mit je eigenem Prompt (Pool: {pool}, Prompts: {len(mj)})")
         if fmt == "story" and not [i for i in pool if not re.search(VIDEO_ID, i)]:
             R.fail(g, f"Story braucht mindestens ein Foto aus dem Pool (gefunden: {pool})")
@@ -775,7 +847,9 @@ def run_checks(text, args, slug):
 
     # Manychat
     s11 = clean.get("11", "")
-    if pitch:
+    # Seit 20.11.2026 laufen die DMs über die feste Meta-Automation (data/meta-automation.md):
+    # ein Pitch ohne Agent-11-Block ist gültig; steht ein Block da, muss er vollständig sein.
+    if pitch and s11.strip():
         g = R.group("Manychat-Flow vollständig (Transparenz, Affiliate-Hinweis, Buttons, Signatur)")
         need = {
             "{{Vorname}}": "Begrüssung mit {{Vorname}}",

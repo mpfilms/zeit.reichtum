@@ -106,8 +106,6 @@ def content_rules(text, label, fails, warns):
     for n in lines_of(ROOT / "data" / "forbidden-names.txt"):
         if n.lower() in low:
             fails.append(f"{label}: Verbotener Name (Ersteller/Kurs)")
-    if re.search(r"\bworkshop\b", low):
-        fails.append(f"{label}: 'Workshop' → 'kostenloses Info-Video'")
     if re.search(r"stoi(sch|ker|zismus)", low):
         fails.append(f"{label}: 'stoisch/Stoiker' → Alltagssprache ('gelassen', 'alte Weisheit')")
     if "ß" in text:
@@ -232,6 +230,14 @@ def cmd_use(a):
     hit = [r for r in rows if r["id"] == a.id.upper()]
     if not hit:
         sys.exit(f"{a.id} nicht in der Bank.")
+    if re.match(r"(?i)D\d{4}-", a.slot):  # D-Slots (ab 2.12.2026) stehen nicht im 14-Tage-Plan: nur in der Bank vermerken
+        h = hit[0]
+        if h["status"] != FREI:
+            print(f"Hinweis: {h['id']} ist bereits '{h['status']}'.")
+        h["status"] = f"verplant {a.slot.upper()}"
+        write_bank(rows)
+        print(f"{h['id']} → {a.slot.upper()}")
+        return 0
     slot = plan.norm_slot(a.slot)
     prow = [r for r in plan.parse_plan() if r["slot"] == slot]
     if not prow:
