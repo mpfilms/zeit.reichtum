@@ -109,10 +109,15 @@ class RunTest(Basis):
         self.assertEqual(rows[0]["status"], "error")
 
     def test_verpasst_wird_nicht_gepostet(self):
-        rows = [self.row()]
-        self.assertEqual(self.run_with(rows, "2026-11-19T12:00:00Z"), 1)
+        rows = [self.row()]  # eingeplant 05:45 UTC, mehr als 12 h zu spät
+        self.assertEqual(self.run_with(rows, "2026-11-19T18:00:00Z"), 1)
         self.assertEqual(rows[0]["status"], "error")
         self.assertEqual(self.log, [])
+
+    def test_verspaetet_wird_nachgeholt(self):
+        rows = [self.row()]  # eingeplant 05:45 UTC, gut 6 h zu spät: wird noch gepostet
+        self.assertEqual(self.run_with(rows, "2026-11-19T12:00:00Z"), 0)
+        self.assertEqual(rows[0]["status"], "done")
 
     def test_haengender_lauf_wird_gemeldet(self):
         rows = [self.row(status="running", updated_at="2026-11-19T05:00:00Z", publish_at="2026-11-19T04:00:00Z")]
