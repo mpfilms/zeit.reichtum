@@ -136,7 +136,7 @@ Soll ich dir den Link schicken?
 
 **Nachricht 2 (nach Klick)**
 
-Schön, dass du dir diesen Moment nimmst. 🕊️
+Schön, dass du dir diesen Moment nimmst.
 
 Ich war anfangs selbst total planlos.
 

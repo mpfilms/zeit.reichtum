@@ -121,9 +121,12 @@ def parse_slides(clean):
             continue
         if cur is None:
             continue
-        if not line:
-            if cur["blocks"]:
-                cur = None
+        if not line:  # Leerzeile = Absatz innerhalb der Slide (Lernregel 18.11.: Frage mit Abstand), kein Slide-Ende
+            continue
+        if line.startswith("<!--") or line == "---" or line.startswith("## "):
+            cur = None
+            continue
+        if re.fullmatch(r"\((?:[^()]*)\)", line):  # Platzhalter wie „(Fragen-Sticker hier)“ nicht rendern
             continue
         if line.startswith("**Quelle:**"):
             cur["blocks"].append(("src", strip_marks(line[len("**Quelle:**"):])))
@@ -370,8 +373,14 @@ STYLE_FONT = {"n": "text", "b": "bold", "m": "bold", "a": "accent"}
 
 def layout_block(draw, fonts, art, text, scale, W, max_w):
     """→ (zeilen, zeilenhöhe, abstand_danach); zeile = [(wort, stil, font, breite)]."""
-    base = {"h": 0.074, "k": 0.052, "p": 0.046, "pb": 0.046, "src": 0.029}[art] * W * scale
-    if art == "h":
+    base = {"h": 0.074, "k": 0.052, "p": 0.046, "pb": 0.046, "q": 0.050, "src": 0.029}[art] * W * scale
+    if art == "q":  # Frage (Pamina, 06.12.2026): Montserrat kursiv, etwas grösser als die Antwort, Absatz danach
+        ws = strip_marks(text).replace("==", "").replace("**", "").split()
+        if len(ws) > 3:  # die letzten zwei Wörter zusammenhalten, damit kein kurzes Wort allein auf der Zeile steht
+            ws = ws[:-2] + [ws[-2] + " " + ws[-1]]
+        words = [(w, "q") for w in ws]
+        fmap = {"q": fonts.get("small", base)}
+    elif art == "h":
         words = [(w, "h") for w in strip_marks(text).split()]
         fmap = {"h": fonts.get("head", base)}
     elif art == "k":
@@ -403,6 +412,8 @@ def layout_block(draw, fonts, art, text, scale, W, max_w):
         lines.append(cur)
     lh = base * (1.18 if art == "h" else 1.42)
     gap = base * (0.55 if art in ("h", "k") else 0.6 if art == "pb" else 0.75)
+    if art == "q" or (art == "h" and text.rstrip(" *_=").endswith("?")):
+        gap = base * 1.05  # nach einer Frage ein kleiner Absatz
     return lines, lh, gap, space
 
 
@@ -414,13 +425,26 @@ def card_box(W, H):
     return cx0, cy0, cx1, cy1, pad, footer_h, cy0 + round(W * 0.07), cy1 - footer_h - round(W * 0.03)
 
 
+def _bad_lines(laid, max_w):
+    """True, wenn eine Zeile breiter als die Karte ist (langes Einzelwort) oder in einem mehrzeiligen Block
+    ein kurzes Wort (höchstens 4 Zeichen, z. B. ein Artikel) allein auf einer Zeile steht."""
+    for _, lines, _, _, space in laid:
+        for line in lines:
+            if sum(it[3] + it[6] for it in line) + space * (len(line) - 1) > max_w:
+                return True
+        if len(lines) > 1 and any(len(line) == 1 and len(line[0][0].strip("„“\"'.,:;!?")) <= 4 for line in lines):
+            return True
+    return False
+
+
 def fit_scale(draw, fonts, slide, W, H, start):
     cx0, _, cx1, _, pad, _, top, bot = card_box(W, H)
     scale = start
     while True:
-        laid = [(art, *layout_block(draw, fonts, art, t, scale, W, (cx1 - cx0) - 2 * pad)) for art, t in slide["blocks"]]
+        max_w = (cx1 - cx0) - 2 * pad
+        laid = [(art, *layout_block(draw, fonts, art, t, scale, W, max_w)) for art, t in slide["blocks"]]
         total_h = sum(len(lines) * lh + gap for _, lines, lh, gap, _ in laid) - (laid[-1][3] if laid else 0)
-        if total_h <= (bot - top) * 0.92 or scale < 0.55:
+        if (total_h <= (bot - top) * 0.92 and not _bad_lines(laid, max_w)) or scale < 0.55:
             return scale, laid, total_h
         scale *= 0.95
 
@@ -429,9 +453,11 @@ GLAS_BLUR = 3.5   # Weichzeichnung im Glas-Fenster, bewusst minimal (frühere Ve
 DESIGNS = ("glas", "ohne", "karte")
 # Helle Schrift für „glas“ und „ohne“ (Creme wie in CapCut, #F5EFE6), dunkle für die alte deckende „karte“.
 LIGHT = {"h": (245, 239, 230), "k": (226, 205, 178), "s": (214, 202, 188), "n": (240, 233, 222),
-         "b": (250, 245, 238), "m": (47, 38, 32), "a": (226, 205, 178), "line": (214, 202, 188)}
+         "b": (250, 245, 238), "m": (47, 38, 32), "a": (226, 205, 178), "line": (214, 202, 188),
+         "q": (245, 239, 230)}
 DARK = {"h": PALETTE["head"], "k": PALETTE["accent"], "s": PALETTE["muted"], "n": PALETTE["text"],
-        "b": PALETTE["head"], "m": PALETTE["head"], "a": PALETTE["accent"], "line": PALETTE["tape"]}
+        "b": PALETTE["head"], "m": PALETTE["head"], "a": PALETTE["accent"], "line": PALETTE["tape"],
+        "q": PALETTE["head"]}
 
 
 def draw_text(draw, laid, colors, y, W, marker=True, only_color=None):
@@ -510,14 +536,18 @@ def render_slide(img, slide, total, fonts, Image, ImageDraw, ImageFilter, scale,
         draw = ImageDraw.Draw(img)
     draw_text(draw, laid, colors, y, W)
 
-    # Fusszeile: Handle links, Seitenzahl + Wisch-Hinweis rechts
-    fy = cy1 - footer_h
-    draw.line((cx0 + pad, fy, cx1 - pad, fy), fill=colors["line"], width=2)
-    small = fonts.get("text", W * 0.026)
-    ty = fy + (footer_h - small.size) / 2 - 2
-    draw.text((cx0 + pad, ty), HANDLE, font=small, fill=colors["s"])
-    page = f"{slide['nr']}/{total}" + ("  →" if slide["nr"] < total else "")
-    draw.text((cx1 - pad - draw.textlength(page, font=small), ty), page, font=small, fill=colors["s"])
+    # Fusszeile (Pamina, 2026-11-24): Story ohne Fusszeile (Instagram zeigt Fortschritt und Profil oben, unten
+    # bleibt Platz für Sticker). Karussell ohne Linie und ohne Seitenzahl: Handle klein links (für geteilte Posts),
+    # dezenter Pfeil rechts als Wisch-Hinweis, auf der letzten Slide kein Pfeil.
+    if H / W < 1.5:
+        fy = cy1 - footer_h
+        small = fonts.get("text", W * 0.026)
+        ty = fy + (footer_h - small.size) / 2 - 2
+        draw.text((cx0 + pad, ty), HANDLE, font=small, fill=colors["s"])
+        if slide["nr"] < total:
+            arrow = fonts.get("text", W * 0.04)
+            ay = fy + (footer_h - arrow.size) / 2 - 4
+            draw.text((cx1 - pad - draw.textlength("→", font=arrow), ay), "→", font=arrow, fill=colors["s"])
     return img.convert("RGB")
 
 
@@ -533,6 +563,36 @@ def cover(img, size, Image, anchor_y=0.5):
 def _balanced(t):
     return t.count("==") % 2 == 0 and t.count("**") % 2 == 0 and len(re.findall(r"(?<!\w)_(?=\w)", t)) % 2 == 0 \
         or t.count("==") % 2 == 0 and t.count("**") % 2 == 0
+
+
+def split_questions(slide):
+    """Fragen im Fliesstext werden eigene Blöcke „q“ (kursiv, etwas grösser, Absatz danach), damit Frage und Antwort
+    sich unterscheiden (Pamina, 06.12.2026). Markierungen dürfen nicht über die Grenze laufen, sonst bleibt der Block."""
+    blocks = []
+    for art, text in slide["blocks"]:
+        if art not in ("p", "pb") or "?" not in text:
+            blocks.append((art, text))
+            continue
+        parts, last = [], 0
+        for m in re.finditer(r"(?<=[.!?:])[“\"]?(?:==|\*\*|_)?\s+(?=\S)", text):
+            parts.append(text[last:m.end()].strip()); last = m.end()
+        parts.append(text[last:].strip())
+        parts = [s for s in parts if s]
+        groups = []
+        for s in parts:
+            q = s.rstrip(" *_=“\"").endswith("?")
+            if groups and groups[-1][0] == q:
+                groups[-1][1].append(s)
+            else:
+                groups.append([q, [s]])
+        segs = [("q" if q else art, " ".join(ss)) for q, ss in groups]
+        if len(segs) == 1 and segs[0][0] != "q" or not all(_balanced(s) for _, s in segs):
+            blocks.append((art, text))
+        else:
+            blocks.extend(segs)
+    out = dict(slide)
+    out["blocks"] = blocks
+    return out
 
 
 def split_bridge(slide, total):
@@ -569,7 +629,7 @@ def render_slides(images, slides, out_dir, size=(1080, 1350), design="glas"):
     images = [images] if isinstance(images, (str, Path)) else list(images)
     if design not in DESIGNS:
         raise SystemExit(f"Unbekanntes Slide-Design {design!r} ({', '.join(DESIGNS)})")
-    slides = [split_bridge(sl, len(slides)) for sl in slides]
+    slides = [split_questions(split_bridge(sl, len(slides))) for sl in slides]
     bases = [cover(Image.open(p).convert("RGB"), size, Image, 0.7) for p in images]
     fonts = Fonts(ImageFont)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -684,7 +744,7 @@ def pool_bases(clean):
 
 # ---------- Ablauf ----------
 def qa_passed(path):
-    ns = argparse.Namespace(final=True, names=str(ROOT / "data" / "forbidden-names.txt"),
+    ns = argparse.Namespace(final=True, names=str(qa_check.NAMES_FILE),
                             history=str(ROOT / "data" / "prompt-history.jsonl"))
     R, *_ = qa_check.run_checks(path.read_text(encoding="utf-8"), ns, path.stem)
     return R.n_fail == 0

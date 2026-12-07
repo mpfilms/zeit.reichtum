@@ -43,7 +43,7 @@ Gib jedem Agenten **den Slot, das Format, die Vorgaben und die bisherigen Agente
 | 7 | `zr-07-copywriter` | Blöcke 1, 2 (inkl. Hand-off), 3 | Caption |
 | 8 | `zr-08-seo-specialist` | Block 7 | |
 | 9 | `zr-09-platform-optimizer` | Blöcke 1, 3 | |
-| 11 | `zr-11-manychat-texter` | Blöcke 1, 2, 3, 7 | **nur bei Pitch** |
+| 11 | `zr-11-manychat-texter` | – | **entfällt seit 20.11.2026**: die DMs kommen aus der festen Meta-Automation (`data/meta-automation.md`) |
 
 Meldet ein Agent `RÜCKFRAGE: …`, stoppe und frage Pamina (AskUserQuestion oder Text); erfinde nichts. Ist Pamina nicht erreichbar, nimm die sicherste Variante ohne persönliche Behauptung und markiere das im Post.
 
@@ -95,6 +95,8 @@ Erst **nach** bestandenem `--final`.
 - Schlägt die API fehl oder filtert sie das Bild, melde die Fehlermeldung ehrlich; der Post bleibt trotzdem gültig (der Prompt steht in Agent 6).
 
 ## 5. Ausgabe an Pamina
+- **Storys nie einplanen (seit 2026-12-02):** Pamina postet alle Storys selbst (Sticker). Für jede Story Ziel-Highlight, Sticker-Art und Uhrzeit nennen. Highlight-Storys postet sie (Sticker: Link, WhatsApp oder DM-Button `https://ig.me/m/zeit.reichtum`). Nicht über `warteschlange.py add-tag` einplanen bzw. danach `cancel`, und Pamina Ordner, Tag und Zeit nennen.
+- **Highlights strategisch prüfen (bei jeder Story):** nach `data/highlights.md` („Strategische Pflege“) sagen, ob und welche Slides in welches Highlight kommen und was sie dort ersetzen; den Stand-Abschnitt dort aktualisieren.
 - Ein Satz vorab zu Annahmen (z. B. aus welchem Plan-Slot Typ/Fokus stammen).
 - Danach die Post-Datei **vollständig und unverändert** in der Reihenfolge 1, 2 & 3, 4, 5, 6, 7, 8, 9, 10 (bei Pitch + 11), gut lesbar auf dem Handy (die Codeblöcke der Prompts bleiben Codeblöcke).
 - Ohne HTML-Kommentare. Am Ende der Hinweis, wo die Datei und die Bilder liegen (oder warum keine erzeugt wurden), und was als Nächstes passt (z. B. „Reel 2 von Tag 5").

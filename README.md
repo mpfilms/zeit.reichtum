@@ -13,7 +13,7 @@ claude                       # open Claude Code in this folder
 /create-post Story-Sequenz Pitch
 /quote-pack Zeit             # 4-pack: 3 lighthouses (real ancient quotes) + 1 mirror, each with caption
 ```
-Before the first real run, **fill `data/forbidden-names.txt`** with the creator's name and the course name (one per line). The QA cannot check those names otherwise and prints a warning.
+Before the first real run, copy `data/forbidden-names.example.txt` to **`data/private/forbidden-names.txt`** (git-ignored, never public) and add the creator's name and the course name (one per line, matched as whole words). The QA cannot check those names otherwise and prints a warning.
 
 ## Image generation (Google Gemini / Imagen 4)
 ```bash
@@ -62,7 +62,7 @@ The orchestrator assembles `output/<slot>.md`, runs `qa_check.py --final --log` 
 | `data/quotes.md` | vetted quote bank (extend only with verified sources) |
 | `data/content-plan.md` | 14-day plan, slot IDs like `T05-R1` (day 5, reel 1), `T03-K` (carousel) |
 | `data/prompt-history.jsonl` | memory for motif/audio/variables so nothing repeats |
-| `data/blacklist.txt`, `data/forbidden-names.txt` | machine-checked word lists |
+| `data/blacklist.txt`, `data/private/forbidden-names.txt` (template: `data/forbidden-names.example.txt`) | machine-checked word lists |
 | `scripts/qa_check.py` | deterministic QA (see below) |
 | `scripts/plan.py`, `scripts/roll.py` | plan blueprint, real 50/50 randomness |
 | `scripts/media.py`, `medien/` | weekly media pool (allocation, photo list, usage, own photos) – local only |

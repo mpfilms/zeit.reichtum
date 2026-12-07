@@ -15,17 +15,17 @@ Keine Repo-Tests ausführen (`run_tests.sh`, unittest, `validate_repo.py`), nur 
 `python3 scripts/media.py monat-init <YYYY-MM>` (ohne Angabe: nächster Monat) → `medien/videos/<Monat>/monat.json` mit 18 IDs (`<Monat>-V01` …) und Fokus: 4× A, 4× B, 3× C, 3× D, 4× S (Sonntag).
 
 ## 2. Agent 5 im Monats-Modus (`zr-05-art-director`)
-Übergib: Monat und die 18 IDs mit Fokus. Verlange den **Monats-Szenenplan** (Tabelle mit Ort, Motiv, Geräusch).
+Übergib: Monat und die 18 IDs mit Fokus. Verlange den **Monats-Szenenplan** (Tabelle mit Ort, Hintergrund, Motiv, Geräusch; jeder Hintergrund nur einmal, Tür höchstens einmal).
 
 ## 3. Agent 6 im Monats-Modus (`zr-06-prompt-engineer`)
-Übergib: Monat, IDs mit Fokus und den Szenenplan von Agent 5. Verlange alle **18 Abschnitte** im Monats-Format (Text-to-Video, 8 Sekunden, 9:16, Naturgeräusch, Video-Formel wörtlich am Ende).
+Übergib: Monat, IDs mit Fokus und den Szenenplan von Agent 5. Verlange alle **18 Abschnitte** im Monats-Format (Text-to-Video, 8 Sekunden, 9:16, Einzelvideo-Satz wörtlich am Anfang, eigener Hintergrund-Satz, Naturgeräusch, Video-Formel wörtlich am Ende).
 
 ## 4. Datei zusammensetzen: `output/videos-<Monat>.md`
 ```
 # Monats-Videos <Monat>
 
-So gehts: Jeden Prompt in deiner Video-App einfügen (9:16, 1080×1920, ca. 8 Sekunden, mit Ton), das Video als
-medien/videos/<Monat>/<ID>.mp4 speichern. Der Rest (Text, Spiegeln, Länge, Titelbild) passiert automatisch.
+So gehts: **Für jedes Video einen neuen Chat öffnen** (sonst hängt Gemini das Video an das vorherige an und übernimmt dessen Raum).
+Prompt einfügen (9:16, 1080×1920, ca. 8 Sekunden, mit Ton), das Video als medien/videos/<Monat>/<ID>.mp4 speichern. Der Rest (Text, Spiegeln, Länge, Titelbild) passiert automatisch.
 
 ## Agent 5 · Monats-Szenenplan
 <Block von Agent 5 unverändert>
@@ -41,6 +41,6 @@ medien/videos/<Monat>/<ID>.mp4 speichern. Der Rest (Text, Spiegeln, Länge, Tite
 
 ## 6. Ausgabe an Pamina
 1. Kurz: Monat, 18 Videos, wofür sie gedacht sind (Fokus-Verteilung).
-2. **Die 18 Prompts**, je mit ID, Fokus, Szene und **Zieldatei** `medien/videos/<Monat>/<ID>.mp4` – die Prompts als Codeblöcke, unverändert (Formel wörtlich). Hinweis: in der App 9:16, Auflösung 1080p (1080×1920) und ca. 8 Sekunden wählen, Ton an.
+2. **Die 18 Prompts**, je mit ID, Fokus, Szene und **Zieldatei** `medien/videos/<Monat>/<ID>.mp4` – die Prompts als Codeblöcke, unverändert (Formel wörtlich). Hinweis: **für jedes Video einen neuen Chat öffnen**, in der App 9:16, Auflösung 1080p (1080×1920) und ca. 8 Sekunden wählen, Ton an.
 3. `python3 scripts/media.py monat-status <Monat>` zeigt jederzeit, welche Videos noch fehlen und wie viele Verwendungen frei sind.
 4. Eigene Videos (Handy) einfach in `medien/eigene-videos/` legen; sie werden beim nächsten Post aufgenommen (9:16, Metadaten/GPS entfernt).

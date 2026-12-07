@@ -194,7 +194,8 @@ Werbung 🤍
 
 
 def cmd_build(slot, datum, datei):
-    slot = plan.norm_slot(slot)
+    if not re.match(r"D\d{4}-", slot):  # D-Slots (ab 2.12.2026, ausserhalb des 14-Tage-Plans) bleiben wie sie sind
+        slot = plan.norm_slot(slot)
     if not slot.endswith("-SE"):
         raise Fehler(f"{slot} ist kein Erfolgs-Slot (Txx-SE, Di und Sa)")
     datum = datum or datetime.date.today().isoformat()
@@ -235,24 +236,29 @@ def cmd_link_slide(slot):
 
     Steht im Post unter Agent 2 & 3 ein Block „**Link-Slide:**“, wird Slide 3 mit genau diesem Text neu gerendert
     (ohne „START“, endet auf „:“, darunter setzt Pamina den Link-Sticker). Sonst Kopie der letzten Slide."""
-    slot = plan.norm_slot(slot)
+    if not re.match(r"D\d{4}-", slot):  # D-Slots (Neustart ab 2.12.2026, ausserhalb des 14-Tage-Plans) bleiben wie sie sind
+        slot = plan.norm_slot(slot)
     post = ROOT / "output" / f"{slot}.md"
     out = ROOT / "output" / slot / "link-slide.jpg"
     from PIL import Image
     text = post.read_text(encoding="utf-8") if post.exists() else ""
-    m = re.search(r"^\*\*Link-Slide:\*\*[ \t]*\n(.+?)(?=\n[ \t]*\n|\n\*\*|\Z)", text, re.S | re.M)
+    # Ein Block endet erst vor dem nächsten Label (**…:**, ausser **Quelle:**), einem Kommentar oder einer Überschrift –
+    # Leerzeilen innerhalb eines Blocks sind Absätze (Lernregel 18.11.).
+    ende = r"(?=\n[ \t]*\n?(?:\*\*(?!Quelle:)[^*\n]+:\*\*|\*\*Slide |<!--|## |---)|\Z)"
+    m = re.search(r"^\*\*Link-Slide:\*\*[ \t]*\n(.+?)" + ende, text, re.S | re.M)
     if m:
         body = m.group(1).strip()
         if re.search(r"start", body, re.I):
             raise Fehler("Link-Slide-Text enthält „START“ – dort gehört nur der Text über dem Link-Sticker hin")
         tmp_dir = ROOT / "output" / slot / "_link"
         tmp_dir.mkdir(parents=True, exist_ok=True)
-        sm = re.search(r"(\*\*Slide 3[^\n]*\*\*[ \t]*\n)(.+?)(?=\n[ \t]*\n|\Z)", text, re.S)
+        sm = re.search(r"(\*\*Slide 3[^\n]*\*\*[ \t]*\n)(.+?)" + ende, text, re.S)
         if not sm:
             raise Fehler(f"Slide 3 in output/{slot}.md nicht gefunden")
         tmp_md = tmp_dir / f"{slot}.md"
         tmp_md.write_text(text[:sm.start(2)] + body + text[sm.end(2):], encoding="utf-8")
-        day = int(re.match(r"T(\d\d)", slot).group(1))
+        m_t = re.match(r"T(\d\d)", slot)
+        day = int(m_t.group(1)) if m_t else int(slot[3:5])  # D-Slot: Tag des Monats, ungerade = glas, gerade = ohne
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "scripts" / "render_images.py"), str(tmp_md), "--pool", "--force",
                         "--design", plan.slide_design(day), "--out", str(tmp_dir)], check=True,

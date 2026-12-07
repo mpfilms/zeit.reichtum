@@ -68,7 +68,7 @@ In der Zeit-gegen-Geld-Falle bleibt dein Tag voll mit Pflichten, die niemand sie
 
 Ich nutze einen digitalen Fahrplan, mit dem ich mir Schritt für Schritt ein digitales Nebeneinkommen aufbaue, ohne eigenes Produkt und nur mit dem Handy.
 
-Kommentiere „START" und ich sende dir das kostenlose Info-Video zu meinem automatisierten System. 🕊️
+Kommentiere „START" und ich sende dir das kostenlose Info-Video zu meinem automatisierten System.
 
 Folge mir, wenn du dir als Mama etwas Eigenes aufbauen möchtest.
 
@@ -123,5 +123,5 @@ Das ist ein Affiliate-Link, ich erhalte ggf. eine Provision. Für dich bleibt es
 
 **Button:** „Zum 0€-Info-Video"
 
-Auf deine innere Ruhe.
+Auf mehr Zeit für dich.
 Deine Pamina 🤍
