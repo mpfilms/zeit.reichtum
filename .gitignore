@@ -36,6 +36,9 @@ PROJEKT-ERKENNTNISSE.md
 # Hook-Recherche: 1:1 abgeschriebene Hooks fremder Accounts – nur lokal
 output/hook-recherche-*
 
+# Nischen-Radar: fremde Accounts und 1:1-Hooks – nur lokal
+output/nischen-radar-*
+
 # Python- und Editor-Reste
 .venv/
 venv/
