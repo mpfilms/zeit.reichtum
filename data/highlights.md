@@ -27,7 +27,7 @@ Titelbilder: `output/highlights/cover-*.png` (9:16, Instagram schneidet die Mitt
 Highlights sollen konvertieren, nicht nur sammeln. Bei jeder neuen Story prüft die Hauptsession, ob sie ein bestehendes Highlight verbessert, und sagt Pamina konkret: „Story von <Tag, Zeit>, Slides x–y, ins Highlight <Name>, ersetzt <alte Slides> / ergänzt“. Massstab:
 - **Nicht überladen:** START höchstens 8 Slides, Über mich, Ehrlich, Fragen je höchstens 6, Erfolg darf wachsen (alle 4 Wochen sichten).
 - **Jede Highlight-Story hat etwas Klickbares (Pamina, 2026-11-24):** einen Link-Sticker zum Workshop/Info-Video, zu WhatsApp oder einen „Schreib mir“-Button. Der DM-Button ist ein Link-Sticker auf `https://ig.me/m/zeit.reichtum` (öffnet direkt einen Chat mit Pamina). Sticker gehen nur von Hand, deshalb postet Pamina **seit 2026-12-02 alle Storys selbst** (nicht über die Warteschlange); Reels und Karussells laufen weiter automatisch. Jede Story-Sequenz wird so geplant, dass sie ein Highlight füllt oder ersetzt, mit passendem Sticker (Link, Umfrage, Fragen, WhatsApp, DM). Die letzte Slide endet mit einer Brückenzeile auf „:“, darunter bleibt Platz für den Sticker.
-- **Jedes Highlight endet mit einem nächsten Schritt:** START mit Link-Slide (Link-Sticker), Über mich mit WhatsApp-Link-Slide, Erfolg und Fragen mit einer Brücke zum Info-Video/Workshop oder zu „schreib mir“.
+- **Jedes Highlight endet mit einem nächsten Schritt:** START mit Link-Slide (Link-Sticker), Über mich mit WhatsApp-Link-Slide (bis WhatsApp eingerichtet ist: „Schreib mir“-Button, Pamina 10.12.2026), Erfolg und Fragen mit einer Brücke zum Info-Video/Workshop oder zu „schreib mir“.
 - **Erste Slide = Einstieg für Fremde:** Wer das Highlight antippt, kennt Pamina nicht; die erste Slide muss ohne Vorwissen verständlich sein.
 - **Keine Doppelungen im selben Highlight** (gleicher Einstiegssatz, gleiche Frage, gleiches Zitat).
 - **Zeitlos:** kein „heute“, kein Datum.
@@ -57,7 +57,7 @@ Texte aller Basis-Sequenzen: `output/highlight-basis-2026-12.md`. Reihenfolge im
 | Highlight | Basis-Sequenz | Ende | ersetzt |
 |---|---|---|---|
 | Geschenk | 3 Slides Heft „7 Abende, 7 Sätze“ (D1207-SN, Mo 7.12.) | Link-Sticker PDF | – (neu) |
-| Über mich | 4 Slides: wer, warum etwas Eigenes, warum ohne Gesicht, was hier passiert | WhatsApp-Link | alle bisherigen Über-mich-Storys |
+| Über mich | 4 Slides: wer, warum etwas Eigenes, warum ohne Gesicht, was hier passiert | „Schreib mir“-Button (WhatsApp noch nicht eingerichtet, Stand 10.12.) | alle bisherigen Über-mich-Storys |
 | START | 5-Slide-Verkaufs-Story (D1208-SP, Di 8.12., output/verkaufs-story-5-slides-2026-12-05.md) | Link-Sticker Erklärvideo | alle älteren START-Slides |
 | Fragen | 5 Slides, je Frage eine (Zeit, Produkt, Gesicht, Schneeball, für wen nicht) | DM-Button | alte Q&A inkl. D1204-SN |
 | Ehrlich | 3 Slides: Werbung, Anteil, KI-Bilder | DM-Button | T13-SN und ältere |

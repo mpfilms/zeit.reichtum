@@ -37,4 +37,5 @@ Dieses Repo automatisiert den 11-Agenten-Workflow für den Instagram-Account **@
 - `python3 scripts/render_images.py output/woche-<KW>.md --week [--only ID] [--redo] [--dry-run]` – Fotos der Woche erzeugen (Schlüssel `GEMINI_API_KEY` in `.env`)
 - `python3 scripts/render_images.py output/<slot>.md --pool [--design glas|ohne]` – Slides aus Pool-Fotos (keine API-Kosten)
 - `python3 scripts/render_images.py output/<slot>.md [--slides] [--model gemini-pro|gemini-flash|imagen-4] [--list-models] [--count 2] [--dry-run]` – Bilder direkt erzeugen (ohne Wochen-Pool)
+- `python3 scripts/antworten.py [--senden] [--nur ID]` – automatische Antworten auf START/ABEND (Kommentare 7 Tage, Nachrichten 24 h); ohne `--senden` nur Probemodus
 - `python3 scripts/validate_repo.py` und `bash tests/run_tests.sh` – Selbsttest des Repos
