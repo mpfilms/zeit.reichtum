@@ -5,6 +5,9 @@
     python3 scripts/erfolg.py T02-SE [--datum JJJJ-MM-TT] [--datei NAME]
                                                        # nächsten Erfolg aus medien/erfolge/neu/ als Story bauen
     python3 scripts/erfolg.py link-slide T05-SP        # letzte Slide als output/T05-SP/link-slide.jpg (zum Posten mit Link-Sticker)
+    python3 scripts/erfolg.py einfuegen D1219-SP 4 --datei IMG_6212.heic [--datum JJJJ-MM-TT]
+                                                       # Erfolg als Slide 4 in eine fertig gerenderte Story-Sequenz schieben
+                                                       # (spätere Slides rücken nach), danach render_story.py SLOT
 
 Material: Screenshots (jpg/png/webp/heic) oder kurze Texte (.txt) in medien/erfolge/neu/. Pamina legt nur Erfolge ab,
 die sie mit Erlaubnis teilen darf, und schwärzt Namen und Profilbilder vorher (das Skript kann das nicht erkennen).
@@ -242,9 +245,9 @@ def cmd_link_slide(slot):
     out = ROOT / "output" / slot / "link-slide.jpg"
     from PIL import Image
     text = post.read_text(encoding="utf-8") if post.exists() else ""
-    # Ein Block endet erst vor dem nächsten Label (**…:**, ausser **Quelle:**), einem Kommentar oder einer Überschrift –
+    # Ein Block endet erst vor dem nächsten Label (**…:**, ausser **Quelle:** und **Hinweis:**), einem Kommentar oder einer Überschrift –
     # Leerzeilen innerhalb eines Blocks sind Absätze (Lernregel 18.11.).
-    ende = r"(?=\n[ \t]*\n?(?:\*\*(?!Quelle:)[^*\n]+:\*\*|\*\*Slide |<!--|## |---)|\Z)"
+    ende = r"(?=\n[ \t]*\n?(?:\*\*(?!Quelle:|Hinweis:)[^*\n]+:\*\*|\*\*Slide |<!--|## |---)|\Z)"
     m = re.search(r"^\*\*Link-Slide:\*\*[ \t]*\n(.+?)" + ende, text, re.S | re.M)
     if m:
         body = m.group(1).strip()
@@ -278,10 +281,44 @@ def cmd_link_slide(slot):
     print(f"{out.relative_to(ROOT)} – zum Posten mit Link-Sticker (Button-Text frei wählbar)")
 
 
+def cmd_einfuegen(slot, pos, datei, datum):
+    """Erfolgs-Sequenz (Pamina, 15.12.2026): ein Erfolg wird Teil einer Verkaufs-Story statt einer Einzel-Story.
+    Rendert den Screenshot im Erfolgs-Look als slide-<pos>.png in output/<slot>/slides/, die Slides ab <pos> rücken
+    eine Nummer nach. Der Erfolg gilt danach als verwendet (nie doppelt)."""
+    d = ROOT / "output" / slot / "slides"
+    num = lambda p: int(re.search(r"(\d+)", p.stem).group(1))
+    slides = sorted(d.glob("slide-*.png"), key=num) if d.exists() else []
+    if not slides:
+        raise Fehler(f"Keine Slides in output/{slot}/slides/ – zuerst render_images.py output/{slot}.md --pool")
+    if not 1 <= pos <= len(slides) + 1:
+        raise Fehler(f"Position {pos} passt nicht (1–{len(slides) + 1})")
+    datum = datum or datetime.date.today().isoformat()
+    frei, _ = kandidaten()
+    if datei:
+        frei = [p for p in frei if p.name == datei]
+    if not frei:
+        raise Fehler(f"{datei or 'Erfolg'} nicht in medien/erfolge/neu/ oder schon einmal geteilt")
+    src = frei[0]
+    h = sha(src)
+    for p in sorted((p for p in slides if num(p) >= pos), key=num, reverse=True):
+        p.rename(d / f"slide-{num(p) + 1}.png")
+    render(src, d / f"slide-{pos}.png", slot)
+    BENUTZT.mkdir(parents=True, exist_ok=True)
+    ziel = BENUTZT / src.name
+    if ziel.exists():
+        ziel = BENUTZT / f"{src.stem}-{h[:8]}{src.suffix}"
+    shutil.move(str(src), str(ziel))
+    with LISTE.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"sha256": h, "datei": str(ziel.relative_to(ROOT)), "slot": slot, "datum": datum,
+                             "hinweis": f"in Sequenz als Slide {pos}"}, ensure_ascii=False) + "\n")
+    print(f"{slot}: Erfolg {src.name} als Slide {pos} eingefügt ({len(slides) + 1} Slides). Jetzt: render_story.py {slot}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", help="status | link-slide | <Slot Txx-SE>")
     ap.add_argument("slot", nargs="?")
+    ap.add_argument("pos", nargs="?", type=int)
     ap.add_argument("--datum")
     ap.add_argument("--datei")
     a = ap.parse_args()
@@ -291,6 +328,10 @@ def main():
         if not a.slot:
             sys.exit("Slot fehlt: erfolg.py link-slide T05-SP")
         cmd_link_slide(a.slot)
+    elif a.cmd == "einfuegen":
+        if not a.slot or not a.pos:
+            sys.exit("Aufruf: erfolg.py einfuegen D1219-SP 4 --datei IMG_6212.heic")
+        cmd_einfuegen(a.slot, a.pos, a.datei, a.datum)
     else:
         cmd_build(a.cmd, a.datum, a.datei)
 

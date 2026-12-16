@@ -20,7 +20,7 @@ Titelbilder: `output/highlights/cover-*.png` (9:16, Instagram schneidet die Mitt
 
 ## Routine
 - Nach jeder Verkaufs-Story (20:30): eigene Link-Slide mit Link-Sticker posten (Erinnerung kommt), beides ins Highlight **START**.
-- Nach jeder Erfolgs-Story (Di + Sa 18:30): ins Highlight **Erfolg**.
+- Nach jeder Erfolgs-Verkaufs-Sequenz (Di + Sa 20:30, seit 15.12.2026): ganze Sequenz ins Highlight **START** (beste behalten, max. 8), die Screenshot-Story zusätzlich ins Highlight **Erfolg**. Strategie: `data/story-strategie.md`.
 - Nurture-Storys (`Txx-SN`) nur dann in ein Highlight, wenn der Plan eines nennt (Über mich, Ehrlich, Fragen).
 
 ## Strategische Pflege (Pamina, 2026-11-24)

@@ -16,7 +16,7 @@ Steht in Agent 1s Block eine Zeile **Thema** (aus `data/themen-wuensche.md`), is
 
 ### Die 7-Sekunden-Geschichte (Standard seit 20.11.2026)
 Jeder Reel- und Story-Hook beginnt im Alltag der Mutter, nicht beim Zitat. Aufbau über die Einblendungen:
-1. **Szene (Hook, Einblendung 1):** Uhrzeit oder Ort plus ein Mama-Signal, höchstens ca. 10 Wörter, gern zwei kurze Sätze. „Donnerstag, 21:30 Uhr. Küche sauber, Kopf nicht.“
+1. **Szene (Hook, Einblendung 1):** Gegenstand, gesprochener Satz, Geräusch, Ort oder Moment plus ein Mama-Signal, höchstens ca. 10 Wörter, gern zwei kurze Sätze. „Nach dem Znacht. Küche sauber, Kopf nicht.“ **Uhrzeiten sparsam (Pamina, 16.12.2026):** höchstens etwa jeder 5. Post nennt eine Uhrzeit, höchstens eine pro Post bzw. Story-Sequenz, nie an zwei Tagen hintereinander (Storys wie Reels). Sonst einsteigen mit einem Gegenstand („Die Brotdose steht noch offen.“), einem gesprochenen Satz („Mami, wo ist mein Turnsack?“), einem Geräusch („Die Tür fällt zu.“) oder einem Moment ohne Zahl („Nach dem Znacht“, „Als endlich alle schlafen“, „Montagabend“). `qa_check.py` warnt. Prüfe vor einer Uhrzeit mit `grep -lE '[0-9]:[0-9]{2}|[0-9] Uhr' output/<Slots der zwei Vortage>*.md`, ob die Vortage schon eine hatten.
 2. **Detail oder Dialog:** ein Gegenstand oder ein wörtlicher Satz (Partner, Kind, Kita, sie selbst). Bei Typ A darf das schon im Hook stehen; bei Typ B trägt es die Textbox (Agent 3).
 3. **Wendung:** Bei Leuchtturm das echte Zitat, bei Spiegel die Umdeutung. Sie kippt den Blick zurück auf die Frau selbst (die alte Jacke, der eigene Kaffee, „nicht du versagst“).
 Nimm die Situation aus `data/situationen.md` oder schreib eine neue im gleichen Stil (konkret, ein Gegenstand, kein erfundener Rückblick von Pamina). Gib im Hand-off die Wendung für Agent 3 wörtlich mit.
@@ -34,7 +34,7 @@ Nimm die Situation aus `data/situationen.md` oder schreib eine neue im gleichen 
 - **Keine bekannten Zitate.** Starke, einfache Wörter (funktionieren, unsichtbar, Gewicht, leer, Falle). Vorbild für den Ton: kurze Ich-/Du-Sätze wie „Du bist nicht undankbar. Du bist nur leer vom Funktionieren.“
 
 ### Für alle
-- Hook maximal 1 bis 2 Sätze und **höchstens ca. 10 Wörter** (in einem Atemzug lesbar). Die ersten Wörter zeigen sofort, dass es um eine Mama geht (Uhrzeit, Brotdose, Kita, Kinder im Bett).
+- Hook maximal 1 bis 2 Sätze und **höchstens ca. 10 Wörter** (in einem Atemzug lesbar). Die ersten Wörter zeigen sofort, dass es um eine Mama geht (Brotdose, Kita, Kinder im Bett, Turnsack; selten eine Uhrzeit).
 - **Geld:** als Gefühl erlaubt (Kita-Kosten, die alte Jacke), aber nie Verdienst-Hooks oder Einkommensbehauptungen („X € am Tag“), auch nicht als Frage.
 - Einstiege (Kontrast, Alltags-Zahl, Offene-Schleife, Quick-Win, Challenge, Aber-nicht-so usw.) sind im Skill `hook-generator` beschrieben (`.claude/skills/hook-generator/SKILL.md`). Wähle bewusst einen und nenne ihn im Hand-off.
 - **Reel-Typ B „Schichten“:** Der Hook ist die Überschrift und muss eine Fortsetzung versprechen (Doppelpunkt, offene Schleife, „probier das:“). Notiere im Hand-off, was die Textbox (Agent 3) einlösen soll.

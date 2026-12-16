@@ -54,7 +54,8 @@ Neue Situationen gern ergänzen (eine Zeile, konkret, mit einem Gegenstand oder 
 - Egal ob in Zürich oder Hamburg: Der Kopf hört um 21 Uhr nicht auf.
 
 ## Zutaten für Szenen
-- **Uhrzeit oder Wochentag:** „Donnerstag, 21:30 Uhr.“
+- **Moment oder Wochentag:** „Nach dem Znacht.“, „Als endlich alle schlafen.“, „Montagabend.“ Eine **Uhrzeit** („21:30 Uhr“) nur selten: höchstens etwa jeder 5. Post, nie an zwei Tagen hintereinander (Pamina, 16.12.2026).
+- **Ein Geräusch:** „Die Tür fällt zu.“, „Der Geschirrspüler piepst.“
 - **Ein Gegenstand:** Brotdose, Turnsack, Winterjacke, kalter Kaffee, Wäschekorb, Kinderschuhe im Gang.
 - **Ein wörtlicher Satz:** vom Partner, vom Kind, von der Kita, von ihr selbst.
 - **Eine Wendung auf sie selbst:** die alte Jacke, das eigene Geschenk, der eigene Kaffee.

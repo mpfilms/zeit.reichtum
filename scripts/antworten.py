@@ -178,6 +178,8 @@ def sende(page_token, page_id, empfaenger, text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--senden", action="store_true", help="wirklich senden (sonst nur Probemodus)")
+    ap.add_argument("--anonym", action="store_true",
+                    help="keine Namen und Texte ausgeben (für GitHub Actions: Protokolle sind öffentlich)")
     ap.add_argument("--nur", help="nur diese Kommentar- bzw. Nachrichten-ID beantworten (Test)")
     a = ap.parse_args()
 
@@ -215,6 +217,8 @@ def main():
         wo = f"Kommentar unter {f['post']}" if art == "kommentar" else "Nachricht/Story-Antwort"
         um = zeit(f["zeit"]).astimezone(warteschlange.ZH).strftime("%d.%m. %H:%M") if warteschlange.ZH else f["zeit"][:16] + " UTC"
         kopf = f"{wort:<5} @{f['wer']} · {wo} · {um} · „{f['text'][:60]}“"
+        if a.anonym:
+            kopf = f"{wort:<5} · {'Kommentar' if art == 'kommentar' else 'Nachricht/Story-Antwort'} · {um}"
         if mem.schon(key):
             print(f"  schon beantwortet: {kopf}")
             continue

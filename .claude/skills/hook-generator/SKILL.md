@@ -11,7 +11,7 @@ Hooks entscheiden in den ersten 1–2 Sekunden über die Reichweite. Darum: **vi
 Die Inhalte schreibt **immer `zr-02-hook-quote`** (Ideen-Modus). Du orchestrierst, prüfst und zeigst die Ergebnisse. Nichts landet in Bank oder Plan, bevor Pamina auswählt.
 
 ## Modus erkennen (`$ARGUMENTS`)
-- **vorrat** (Standard): `[Anzahl=12] [Fokus A-D/S] [Stil] [Typ A/B]`. Ohne Vorgaben gemischt: 50/50 Leuchtturm/Spiegel, **mindestens 3 von 4 Hooks als Szene** (Uhrzeit-Szene, Szene, Dialog, POV, Erkennungszeichen, Offene-Schleife), Rohstoff aus `data/situationen.md`, alle Fokusse A, B, C, D, S, etwa halb Typ A, halb Typ B, mindestens 6 verschiedene Einstiege.
+- **vorrat** (Standard): `[Anzahl=12] [Fokus A-D/S] [Stil] [Typ A/B]`. Ohne Vorgaben gemischt: 50/50 Leuchtturm/Spiegel, **mindestens 3 von 4 Hooks als Szene** (Szene, Uhrzeit-Szene höchstens 1 von 5, Dialog, POV, Erkennungszeichen, Offene-Schleife), Rohstoff aus `data/situationen.md`, alle Fokusse A, B, C, D, S, etwa halb Typ A, halb Typ B, mindestens 6 verschiedene Einstiege.
 - **plan**: `python3 scripts/hooks.py open` ausführen. Slots mit passendem freien Bank-Hook (Fokus, Stil, Reel-Typ) zuerst daraus vorschlagen. Für die übrigen pro Slot **2 Kandidaten** erzeugen.
 - **varianten <Slot>**: `python3 scripts/plan.py slot <Slot>` lesen. **3 Varianten** mit 3 verschiedenen Einstiegen (bei Spiegel auch verschiedene Trigger, bei Leuchtturm 3 verschiedene belegte Zitate).
 - **auswertung**: `python3 scripts/hooks.py auswertung` ausführen und in 3–5 Sätzen erklären, welche Einstiege, Trigger und Reel-Typen vorne liegen. Ab ca. 3 Posts pro Gruppe sind Aussagen vorsichtig möglich, vorher nur als Tendenz. Wenn genug Daten da sind: im nächsten Vorrat die Gewinner-Einstiege stärker gewichten (etwa 60 %), die anderen weiter testen (40 %).
@@ -41,7 +41,7 @@ Der Plan legt fest: **Morgen-Reel (R1) = Typ A, Abend-Reel (R2) = Typ B** (`reel
 | Challenge | sanfte Herausforderung auf Identitätsebene: „Kannst du fünf Minuten nichts tun, ohne dich schuldig zu fühlen?" | Spiegel, A |
 | Aber-nicht-so | Neugier ohne Clickbait: „Seneca über Reichtum. Aber nicht so, wie du denkst." | beide Stile, A/B |
 | Echter-Kommentar | ein **echter** Kommentar oder eine echte Story-Frage, die Pamina mitgibt (anonymisiert). **Nie erfinden** – ohne Input von Pamina diesen Einstieg nicht verwenden. | beide, B |
-| Uhrzeit-Szene | Wochentag/Uhrzeit + Mama-Signal, zwei kurze Sätze: „Donnerstag, 20:14 Uhr. Winterjacken für beide Kinder bestellt.“ | beide, A/B |
+| Uhrzeit-Szene | **sparsam** (höchstens etwa jeder 5. Post, nie an zwei Tagen hintereinander, Pamina 16.12.2026). Wochentag/Uhrzeit + Mama-Signal, zwei kurze Sätze: „Donnerstag, 20:14 Uhr. Winterjacken für beide Kinder bestellt.“ | beide, A/B |
 | Dialog | ein wörtlicher Satz von Partner, Kind oder Kita: „Er sagt: ‚Sag doch, wenn du Hilfe brauchst.‘“ | beide, A/B |
 | POV | „POV: Du kommst aus der Einschlafbegleitung und die Küche sieht aus wie vorher.“ | Spiegel, A/B |
 | Erkennungszeichen | „Eine Frau, die nur noch funktioniert, erkennst du daran, dass …“ | beide, B |
