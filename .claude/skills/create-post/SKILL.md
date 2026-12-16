@@ -6,6 +6,8 @@ argument-hint: "Reel 1 von Tag 5" | "Karussell von Tag 3" | "Verkaufs-Story von 
 
 # Post erstellen (Orchestrator)
 
+**Kostenpflichtige Bilder nur nach Rückfrage (Pamina, 13.12.2026):** Vor jedem Aufruf der Bild-API Anzahl, Zweck und ungefähre Kosten nennen und auf Paminas Ja warten, erst dann `--freigegeben` anhängen. Slides und Reels aus vorhandenem Material kosten nichts und brauchen keine Rückfrage.
+
 Du orchestrierst, du schreibst keine Agenten-Inhalte selbst. Erstelle **nur den einen genannten Post**. Eingabe: `$ARGUMENTS`
 
 ## 0. Task-Liste

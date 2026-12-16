@@ -67,6 +67,24 @@ Typ B: `**Einblendung 1 (Überschrift):**`, `**Einblendung 2 (Textbox):**` (Punk
 Karussell: `**Slide 1 (Hook):**`, `**Slide 2:**` … `**Slide N (Lösung/Frage):**` (N von 4 bis 8).
 Story: `**Slide 1:**`, `**Slide 2 (Frage):**`, `**Slide 3 (CTA):**`.
 
+## Lesbarkeit der Slides (Pamina, 2026-12-12)
+Gilt für jede Story- und Karussell-Slide:
+1. **Ein Gedanke pro Absatz:** jeder Satz bzw. jede Sinneinheit auf einer eigenen Zeile, nie mehrere Sätze hintereinander als Block.
+2. **Erster Satz = Überschrift** (`# …`), alles danach Fliesstext.
+3. **Pflicht- und Nebensätze klein:** „Einzelfälle, kein Ergebnisversprechen“, Werbe-Hinweise u. Ä. als eigene Zeile `**Hinweis:** …` (Quellen weiter `**Quelle:** …`); wird klein und kursiv mit Absatz danach gesetzt.
+4. **Brückenzeile allein am Schluss** („Wisch weiter:“, „Hier kannst du es dir ansehen:“), darunter Platz für den Sticker.
+5. **Höchstens ca. 4 Absätze pro Slide**, sonst auf zwei Slides verteilen.
+6. Kein einzelnes Wort allein in der letzten Zeile (setzt `render_images.py` automatisch um).
+Beispiel:
+```
+**Slide 1:**
+# Hier zeige ich echte Momente von Frauen aus der Community, in der ich lerne.
+Immer mit ihrer Erlaubnis.
+**Hinweis:** Einzelfälle, kein Ergebnisversprechen.
+Ich selbst stehe noch am Anfang.
+Wisch weiter:
+```
+
 ## Menschlich klingen (Pamina, 2026-11-24)
 Schreib wie eine Mama, die einer Freundin erzählt: kurze Sätze, Alltagswörter, ehrlich. Wortwahl, Satzanfänge und Brücken überall variieren; nie dieselben Bausteine wie in den letzten Posts (`output/`). Begriffe für Angebot und System wechseln nach `data/wording.md`.
 

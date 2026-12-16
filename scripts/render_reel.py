@@ -41,7 +41,10 @@ W, H = 1080, 1920
 CREAM = (245, 239, 230)      # Standard: warmes Off-White
 DARK = (47, 38, 32)          # Dunkelbraun, wenn der Hintergrund hinter dem Text hell ist
 MIN_CONTRAST = 3.0           # WCAG für grosse Schrift; darunter kommt ein weicher Lese-Schleier
-LEN = {"A": 9.0, "B": 10.0}
+LEN = {"A": 7.0, "B": 10.0}  # seit 7.12.2026 (Insights): Typ A kürzer, Fremde schauen im Schnitt 2,6 s
+CUT_A = 2.5  # Typ A: Wendung ab 2,5 s (vorher 3,5 s, kam für die meisten zu spät)
+TAIL_B = 5.0  # Typ B: Schlusszeile ab 5 s (vorher 6 s)
+TIMING_ALT = {"LEN": {"A": 9.0, "B": 10.0}, "CUT_A": 3.5, "TAIL_B": 6.0}  # bis 6.12.2026, für saubere A/B-Hook-Tests
 FADE = 0.35
 MUSIK_VOL = 1.0    # Faktor auf die Ziel-Lautstärke der Musik (musik.MUSIK_ZIEL_DB = -19 dBFS); mit --musik-lautstaerke änderbar
 ORIG_VOL = 0.85
@@ -174,7 +177,7 @@ def build_layers(post, typ, design, tmp, PIL, fonts, color=CREAM, veil=None):
     layers = []
     if typ == "A":
         n = len(slides)
-        cuts = [0.0, 3.5] + [3.5 + (T - 3.5) * k / (n - 1) for k in range(1, n)] if n > 1 else [0.0, T]
+        cuts = [0.0, CUT_A] + [CUT_A + (T - CUT_A) * k / (n - 1) for k in range(1, n)] if n > 1 else [0.0, T]
         cuts = cuts[:n + 1]
         cuts[-1] = T
         for i, s in enumerate(slides):
@@ -200,7 +203,7 @@ def build_layers(post, typ, design, tmp, PIL, fonts, color=CREAM, veil=None):
         y = y2 + H * 0.05
     if tail:
         items = [("small", 0.042, ri.strip_marks(t), "center") for _, t in tail["blocks"]]
-        specs.append(("3", items, min(y, H * 0.70), H * 0.79, W * 0.78, 6.0, True))
+        specs.append(("3", items, min(y, H * 0.70), H * 0.79, W * 0.78, TAIL_B, True))
     for part in (("veil", "text") if veil else ("text",)):
         for name, items, top, bottom, mw, start, fin in specs:
             img, _, _ = text_layer(PIL, fonts, items, top, bottom, max_w=mw, center=False, color=color,
@@ -406,9 +409,14 @@ def main():
     ap.add_argument("--cover", choices=["pool", "video"], default="pool",
                     help="Titelbild aus dem Foto-Pool (Standard) oder ein Bild aus dem Reel-Video")
     ap.add_argument("--force", action="store_true", help="auch ohne bestandene QA rendern")
+    ap.add_argument("--timing", choices=["neu", "alt"], default="neu",
+                    help="alt = Zeiten bis 6.12.2026 (Typ A 9 s, Wendung ab 3,5 s; Typ B Schluss ab 6 s), z. B. für A/B-Hook-Tests")
     ap.add_argument("--musik", default="auto", help="auto (Standard, wenn Stücke in medien/musik/ liegen) | aus | Stück-ID, z. B. M03")
     ap.add_argument("--musik-lautstaerke", type=float, default=MUSIK_VOL, help="Faktor auf die Musik-Lautstärke (Standard 1,0; 0,7 = leiser)")
     a = ap.parse_args()
+    if a.timing == "alt":
+        global LEN, CUT_A, TAIL_B
+        LEN, CUT_A, TAIL_B = TIMING_ALT["LEN"], TIMING_ALT["CUT_A"], TIMING_ALT["TAIL_B"]
 
     path = Path(a.post)
     if not path.exists():

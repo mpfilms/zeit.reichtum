@@ -104,7 +104,8 @@ def mj_to_api(p):
 def parse_slides(clean):
     """Slides/Einblendungen aus Agent 2 & 3 → [{'nr', 'label', 'blocks': [(art, text)]}].
 
-    Auszeichnung pro Zeile (Agent 3):  '# Überschrift'  |  '> Akzentzeile'  |  '**Quelle:** …'  |  Fliesstext.
+    Auszeichnung pro Zeile (Agent 3):  '# Überschrift'  |  '> Akzentzeile'  |  '**Quelle:** …'  |
+    '**Hinweis:** …' (klein, z. B. „Einzelfälle, kein Ergebnisversprechen.“)  |  Fliesstext. Jede Zeile = eigener Absatz.
     Im Text: **fett** (Schlüsselwort), ==markiert== (salbeigrün hinterlegt), _Akzent_ (Playfair kursiv).
     Ältere Posts (ganze Zeile in *…*) werden als normaler Fliesstext gelesen.
     """
@@ -130,6 +131,8 @@ def parse_slides(clean):
             continue
         if line.startswith("**Quelle:**"):
             cur["blocks"].append(("src", strip_marks(line[len("**Quelle:**"):])))
+        elif line.startswith("**Hinweis:**"):  # Pamina, 12.12.2026: Pflicht-/Nebensatz klein, eigener Absatz
+            cur["blocks"].append(("hint", strip_marks(line[len("**Hinweis:**"):])))
         elif line.startswith("# "):
             cur["blocks"].append(("h", line[2:].strip()))
         elif line.startswith("> "):
@@ -373,7 +376,7 @@ STYLE_FONT = {"n": "text", "b": "bold", "m": "bold", "a": "accent"}
 
 def layout_block(draw, fonts, art, text, scale, W, max_w):
     """→ (zeilen, zeilenhöhe, abstand_danach); zeile = [(wort, stil, font, breite)]."""
-    base = {"h": 0.074, "k": 0.052, "p": 0.046, "pb": 0.046, "q": 0.050, "src": 0.029}[art] * W * scale
+    base = {"h": 0.074, "k": 0.052, "p": 0.046, "pb": 0.046, "q": 0.050, "src": 0.029, "hint": 0.033}[art] * W * scale
     if art == "q":  # Frage (Pamina, 06.12.2026): Montserrat kursiv, etwas grösser als die Antwort, Absatz danach
         ws = strip_marks(text).replace("==", "").replace("**", "").split()
         if len(ws) > 3:  # die letzten zwei Wörter zusammenhalten, damit kein kurzes Wort allein auf der Zeile steht
@@ -386,7 +389,7 @@ def layout_block(draw, fonts, art, text, scale, W, max_w):
     elif art == "k":
         words = [(w, "k") for w in text.split()]
         fmap = {"k": fonts.get("accent", base)}
-    elif art == "src":
+    elif art in ("src", "hint"):
         words = [(w, "s") for w in text.split()]
         fmap = {"s": fonts.get("small", base)}
     else:
@@ -410,10 +413,14 @@ def layout_block(draw, fonts, art, text, scale, W, max_w):
         cur_w += add
     if cur:
         lines.append(cur)
+    if len(lines) > 1 and len(lines[-1]) == 1 and len(lines[-2]) > 2:
+        lines[-1].insert(0, lines[-2].pop())  # kein einzelnes Wort allein in der letzten Zeile (Pamina, 12.12.2026)
     lh = base * (1.18 if art == "h" else 1.42)
     gap = base * (0.55 if art in ("h", "k") else 0.6 if art == "pb" else 0.75)
     if art == "q" or (art == "h" and text.rstrip(" *_=").endswith("?")):
         gap = base * 1.05  # nach einer Frage ein kleiner Absatz
+    if art == "hint":
+        gap = base * 1.6  # nach dem kleinen Hinweis ein klarer Absatz
     return lines, lh, gap, space
 
 
@@ -652,6 +659,13 @@ def render_slides(images, slides, out_dir, size=(1080, 1350), design="glas"):
 
 
 # ---------- Wochen-Pool ----------
+def check_freigabe(args, n):
+    """Pamina, 13.12.2026: keine kostenpflichtigen Bilder ohne vorherige Rückfrage."""
+    if not args.freigegeben:
+        sys.exit(f"Stopp: {n} Bild(er) über die Gemini-API kosten ca. {n * 0.14:.2f} $. Zuerst Pamina fragen; "
+                 "erst nach ihrem Ja mit --freigegeben wiederholen.")
+
+
 def call_api(model, prompt, aspect, size, key):
     url, body, _ = build_request(model, prompt, aspect, 1)
     if size and model.startswith("gemini-3"):
@@ -689,6 +703,8 @@ def render_week(path, args, model):
             print(f"POST {url}  → {out / it['datei']}.jpg")
             print(json.dumps(body, ensure_ascii=False, indent=2))
         return
+    if todo:
+        check_freigabe(args, len(todo))
     key = api_key()
     if todo and not key:
         sys.exit("Kein API-Schlüssel: GEMINI_API_KEY in .env eintragen (siehe .env.example)")
@@ -762,6 +778,7 @@ def main():
     ap.add_argument("--base")
     ap.add_argument("--no-images", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--freigegeben", action="store_true", help="nur nach Paminas Ja: erlaubt kostenpflichtige Bilder über die API")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--week", action="store_true", help="Wochen-Datei: alle Fotos der Woche erzeugen")
@@ -813,6 +830,7 @@ def main():
                 print(f"POST {url}")
                 print(json.dumps(body, ensure_ascii=False, indent=2))
             return
+        check_freigabe(args, calls)
         key = api_key()
         if not key:
             sys.exit("Kein API-Schlüssel: GEMINI_API_KEY in .env eintragen (siehe .env.example)")

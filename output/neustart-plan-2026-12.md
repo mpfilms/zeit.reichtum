@@ -68,3 +68,74 @@ Vergleich je 24 h und 7 Tage nach dem Posten (Aufrufe öffentlich; Kommentare, S
 | Do 10.12. 08:30 | Fragen (5 Slides) | Fragen |
 | Fr 11.12. 08:30 | Ehrlich (3 Slides) | Ehrlich |
 | Sa 12.12. | Erfolg (Einstieg + Screenshots + Schluss) | Erfolg |
+
+# Woche 3: Mo 14.12. – So 20.12.2026 (ausgerichtet auf Zuschauen und Speichern)
+
+Grundlage: Insights vom 07.12.2026 (`data/private/insights/bericht-2026-12-07.md`) und Lernregel vom 07.12. in `data/lernregeln.md`. Pamina: „Ja, so planen“.
+
+**Was sich ändert**
+1. **Typ A kürzer und schneller:** Hook höchstens 7 Wörter, Wendung ab 2,5 s (statt 3,5 s), Reel 7 s (statt 9 s). Grund: Fremde schauen Typ-A-Reels im Schnitt nur 2,6 s, die Wendung kam für die meisten zu spät. `render_reel.py` ist angepasst.
+2. **Typ B:** Schlusszeile ab 5 s (statt 6 s), Textbox als Liste oder kleine Übung, die man speichern will.
+3. **Jedes Reel endet mit einem Speicher- oder Teilen-Grund** (wechselnd: „Speicher dir das für …“, „Schick das einer Mama, die …“, „Leg dir das für den 23. Dezember zur Seite“). Die Wendung greift den Hook auf, damit man ein zweites Mal schaut.
+4. **Mehr Typ A** (erreichte 8 von 10 Mal über 100 Konten, Typ B 4 von 10): 7× A, 3× B.
+5. **Karussells nur noch für „Mein Weg“** (Sonntag). Karussells erreichen nur ca. 10 Konten; die freien Mittagsplätze (Di, Do, Sa 12:30) bekommen Reels. Mehr Reels = mehr Chancen auf die Testgruppe.
+6. **Weihnachtswoche:** Mental Load vor Weihnachten (Geschenke, Krippenspiel, Guetzli, Weihnachtsessen) ohne Christbaum und Christbaumschmuck.
+
+| Slot | Zeit | Format | Säule | Typ / Reel-Typ | Ausrichtung | Hook (Bank) / Inhalt | Ende: Speichern/Teilen |
+|---|---|---|---|---|---|---|---|
+| D1214-SN | Mo 08:30 | Story (auto) | 1 | Spiegel | Nurture | Wochenstart vor Weihnachten | Emoji-Regler |
+| D1214-R1 | Mo 20:00 | Reel | 1 | Spiegel / B | Nurture | **A/B-Test, H013:** „Er sucht den Impfausweis, du weisst es im Schlaf. Und sieben Dinge mehr:“ (gleicher Inhalt wie D1207-R1) | Teilen: „Schick das dem, der den Impfausweis sucht.“ |
+| D1215-SN | Di 08:30 | Story (auto) | 1 | Spiegel | Nurture | Morgenszene | Umfrage |
+| D1215-R2 | Di 12:30 | Reel | 1 | Spiegel / A | Nurture | **H008:** „Kalter Kaffee, Fensterbank, 15 Uhr. Kein Nachlassen, sondern Nachholen.“ (auf ≤ 7 Wörter kürzen, z. B. „Kalter Kaffee, 15 Uhr, Fensterbank.“) | Speichern |
+| D1215-SE | Di 18:30 | Story (auto) | Erfolg | – | – | zwei neue Erfolge auf einer Slide (IMG_6232 + IMG_6234, geschwärzt) | – |
+| D1215-R1 | Di 20:00 | Reel | 2 | Spiegel / A | Nurture | **H010:** „Chefin: ‚Warum Teilzeit?‘ Ich, mit Brotdose in der Hand:“ (Teilzeit ohne Entlastung) | Teilen |
+| D1215-SP | Di 20:30 | Story (von Hand) | 2 | Spiegel | Pitch | Verkaufs-Story 1, ehrlich, START + Link-Sticker | START |
+| D1216-SN | Mi 08:30 | Story (auto) | Heft | Spiegel | Nurture | „Für die Abende vor Weihnachten“: Heft, ABEND | Link-Sticker PDF |
+| D1216-R1 | Mi 20:00 | Reel | 1 | Spiegel / A | Nurture | **A/B-Test, H015:** „Eine Kinderfrage am Zmittagstisch, die dich den ganzen Tag begleitet:“ (gleicher Inhalt wie D1209-R1) | Kommentar + Speichern |
+| D1217-SN | Do 08:30 | Story (auto) | 1 | Spiegel | Nurture | Morgenszene | Frage-Sticker |
+| D1217-R2 | Do 12:30 | Reel | 1 | Spiegel / A | Nurture | **neu (Agent 2, 1a):** „Geschenkliste: zwölf Namen. Deiner fehlt.“ → Wendung „Nicht weil du unwichtig bist. Du hast nur alle anderen zuerst aufgeschrieben.“ (Alternative 1b: „Mittwoch, 22 Uhr. Guetzliteig und Schafskostüm.“) | „Schreib deinen Namen heute dazu. Und schick das einer Mama, deren Liste genauso aussieht.“ |
+| D1217-R1 | Do 20:00 | Reel | 3 | Spiegel / B | Pitch | **A/B-Test, H017:** „Mittagsschlaf, Beifahrersitz, 21 Uhr. Meine Arbeitszeiten mit vier Kindern:“ (gleicher Inhalt wie D1210-R1, START nur in der Caption) | START, Profil |
+| D1218-SN | Fr 08:30 | Story (auto) | 1 | Spiegel | Nurture | Freitagmorgen | Emoji-Regler |
+| D1218-R1 | Fr 20:00 | Reel | 1 | Spiegel / B | Nurture | **H007:** „21:47 Uhr. ‚Mama, ich muss morgen einen Kuchen mitbringen.‘“ (passt zur Weihnachtswoche: Guetzli statt Kuchen prüfen) | Speichern (Liste) |
+| D1219-SN | Sa 08:30 | Story (auto) | 1 | Spiegel | Nurture | Samstagmorgen | Umfrage |
+| D1219-R2 | Sa 12:30 | Reel | 2 | Spiegel / B | Nurture | **H002 neu (Thema Teilzeit, Pamina 13.12.):** „‚Stock doch auf, es gibt ja die Kita.‘ Nicht mitgerechnet:“ | Speichern |
+| D1219-SE | – | entfällt | Erfolg | – | – | Erfolg IMG_6212 ist jetzt Teil von D1219-SP (Erfolgs-Sequenz, Pamina 15.12.) | – |
+| D1219-R1 | Sa 20:00 | Reel | 1 | Leuchtturm / A | Nurture | **H004:** „Wer überall ist, ist nirgends.“ (Seneca, Epistulae morales 2,2; reines Zitat als Hook, 1 von 4 Leuchttürmen) | Speichern |
+| D1219-SP | Sa 20:30 | Story (von Hand) | 2 | Leuchtturm | Pitch | Verkaufs-Story 2 als **Erfolgs-Sequenz** (Slide 4 = Erfolg IMG_6212, `data/story-strategie.md`) | START |
+| D1220-SN | So 08:30 | Story (auto) | 1 | Spiegel | Nurture | 4. Advent, Sonntagsruhe | Emoji-Regler |
+| D1220-K | So 12:30 | Karussell | 3 | Spiegel | Nurture | **Mein Weg, Folge 3 (Woche 6)** – nur mit Paminas Wochen-Fakten (bis Sa 19.12.) | Kommentar, folgen · **NICHT eingeplant: erst Ende Woche Followerzahl prüfen, Text anpassen, dann mit Pamina freigeben (14.12.: 29)** |
+| D1220-R1 | So 19:30 | Reel | 1 | Leuchtturm / A | Nurture | **neu (Agent 2, 2b):** „Vierte Kerze aus. Im Kopf schon Montag.“ → Wendung „Sorg dich nicht um morgen. Jeder Tag hat genug eigene Last.“ (Matthäus 6,34, sinngemäss; Alternative 2a: Marc Aurel 4,3) | „Speicher dir das für jeden Sonntagabend im Januar.“ |
+
+**A/B-Test auswerten:** D1207-R1 ↔ D1214-R1, D1209-R1 ↔ D1216-R1, D1210-R1 ↔ D1217-R1 je nach 24 h und 7 Tagen (Reichweite, Ø Wiedergabe, Speichern, Teilen, Kommentare). Die drei Test-Reels (D1214-R1, D1216-R1, D1217-R1) werden mit `render_reel.py … --timing alt` gerendert (Zeiten wie in Woche 2), damit sich nur der Text-Hook ändert (Pamina, 07.12.2026). Alle anderen Reels laufen mit dem neuen, kürzeren Timing; so zeigt sich nebenbei, ob die Wiedergabe steigt.
+
+**Medien:** keine neuen Gemini-Fotos nötig. Storys dürfen Fotos wiederholen (KW48/KW50); fürs Karussell sind noch nie im Feed: KW50-F55, F59, F61, F62 (F52 nicht verwenden). Videos: Dezember-Pool (13 von 18 da, 35 Einsätze frei) und November-Pool; V26 gesperrt.
+
+**Von Pamina bis Samstag 19.12.:** Fakten für „Mein Weg“ Woche 6; ob die Automationen START und ABEND laufen; Bescheid, falls Schnee liegt.
+
+**Nächster Insights-Bericht:** Montag 14.12. (Vergleich mit 07.12.).
+
+### Visuelle Hooks (Pamina, 07.12.2026: „berücksichtigen, welche visuellen Hooks funktionieren“)
+
+**Analyse der ersten Sekunde (20 Reels, 20.11.–6.12., Standbild bei 0,5 s):**
+- **Hände in Bewegung** (Hände am Laptop, T08-R2 125 · T12-R1 111) und **helle, ruhige Weite** (Nebel, Strand, D1203-R1 138 · D1205-R1 121) lagen vorne. Grosser Text mittig auf ruhigem, hellem Grund war bei den Besten häufig.
+- **Dunkle Stillleben ohne Bewegung** (Blumen in Vase, Kerzen, Buch mit Lampe, zugeklappter Laptop: D1206-R1 10 · T13-R1 15 · D1204-R1 19 · T09-R2 20) lagen hinten.
+- **Die Frau von hinten** war in keinem bisherigen Reel im ersten Bild. Erste Messung: Woche 2 (D1207-R1 V07, D1209-R1 V09, D1211-R2 V11).
+- Vorsicht: 20 Reels sind wenig; das ist eine Tendenz, kein Beweis. Darum testen wir die Kategorien gezielt und werten sie jeden Montag aus.
+
+**Kategorien (ab jetzt in jedem Reel festhalten, Agent 5 + Insights-Bericht):** H = Hände in Bewegung · F = Frau von hinten · W = helle Weite/Nebel/Licht · S = Stillleben mit Bewegung (Dampf, Licht wandert) · D = dunkles Stillleben ohne Bewegung (nur noch, wenn nichts anderes passt).
+**Regeln für die erste Sekunde:** Bewegung sofort sichtbar (nicht erst nach 2 s), Text liegt auf ruhiger, heller oder klar abgedunkelter Fläche, kein Stillleben ohne Bewegung als Einstieg, kein Schnee, solange keiner liegt, kein Christbaum.
+
+| Slot | Kategorie | Video (Variante) | Hinweis |
+|---|---|---|---|
+| D1214-R1 | F | 2026-12-V07 (spiegel) | A/B-Test: gleiches Video wie D1207-R1, nur gespiegelt (Ausnahme von der 10-Tage-Pause, damit nur der Text-Hook wechselt) |
+| D1215-R2 | H | 2026-11-V28 (spiegel) | Hände tippen, Tasse daneben |
+| D1215-R1 | H | 2026-11-V08 (spiegel) | Hände am Laptop am Fenster (Arbeit/Teilzeit) |
+| D1216-R1 | F | 2026-12-V09 (spiegel) | A/B-Test wie D1209-R1 |
+| D1217-R2 | F + H | **2026-12-V32 (Teil 2, Paket 3)** | Frau von hinten am Boden, packt Geschenke in Packpapier ein, Hände in Bewegung, kein Christbaum, kein Schnee |
+| D1217-R1 | wie D1210-R1 | 2026-11-V14 (spiegel) | A/B-Test |
+| D1218-R1 | H | **2026-12-V27 (Teil 2, Paket 2)** (Kinderhände stechen Guetzli aus; Ersatz 2026-12-V16) | Hände stechen abends Guetzli aus, Mehl auf dem Holztisch |
+| D1219-R2 | H | 2026-12-V29 (original, zugeschnitten) | Hände falten Kinderkleider in der Waschküche, Kopf ausserhalb des Bilds |
+| D1219-R1 | W | 2026-12-V12 (original) | Frau geht von hinten durch helle Weite |
+| D1220-R1 | S | 2026-12-V04 (spiegel) | Frühstückstisch mit Brotdosen (Brotdosen = der Montag im Kopf) |
+
+**Schnee:** Laut Paminas Vorgabe vom 05.12. (`medien/videos/2026-12/monat.json`) sind die Schnee-Videos ab 14.12. frei (V02, V03, V08, V10, V12–V18). **Neue Videos:** 20 Stück in `output/videos-2026-12-teil2.md` (V22–V41, in 4 Paketen à 5), darunter Geschenke einpacken mit der Frau von hinten und Kinderhände beim Guetzli-Ausstechen. Hinweis: In der Videoliste stehen 2026-12-V19 bis V21, die Dateien fehlen aber.

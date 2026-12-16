@@ -1,10 +1,12 @@
-# DM-Automation über Meta (seit 20.11.2026, ersetzt Manychat)
+# Automatische Antworten auf START und ABEND (seit 10.12.2026 eigenes Skript)
 
-Eingerichtet in der Meta Business Suite (am Computer) unter Posteingang → Automationen.
-Eine feste Nachricht für alle Posts: Kommentar „START“ (Comment to message) und DM/Story-Antwort „START“ (Custom keywords).
-Schlüsselwörter (exakt, Gross-/Kleinschreibung zählt): START · Start · start · START! · Start!
-Meta sendet die Stichwort-Antwort erst nach ca. 15 Minuten, wenn bis dahin niemand von Hand antwortet.
-Den Link setzt Pamina selbst ein (steht nicht im öffentlichen Repo).
+**Stand 10.12.2026:** Die Meta Business Suite bietet für dieses Konto keine Stichwort- und Kommentar-Automationen an
+(„wegen regionaler Datenschutzregeln“ nur Begrüssung, Abwesenheit, unbeantwortete Nachrichten). Die frühere
+START-Automation war deshalb nie aktiv. Stattdessen verschickt `scripts/antworten.py` diese Texte über die eigene
+Meta-App (Probemodus ohne `--senden`). Gedächtnis: Supabase-Tabelle `auto_replies` (`sql/auto_replies.sql`).
+Kommentare: private Nachricht, höchstens 7 Tage nach dem Kommentar. Nachrichten/Story-Antworten: höchstens 24 Stunden.
+Stichwort zählt, wenn der Text nur aus dem Wort besteht („Start!“, „abend 🙏“) oder es in GROSSBUCHSTABEN vorkommt.
+Die Links stehen nur in `.env` bzw. als GitHub-Secret (`ANTWORT_LINK_START`, `ANTWORT_LINK_ABEND`), nie im Repo.
 Signatur (seit 20.11.2026): Begrüssung „Hallo 🌿“, Schluss „Auf mehr Zeit für dich.“ / „Deine Pamina 🤍“ – zwei verschiedene Emojis, nie die Taube.
 
 ## Nachricht (DM und Story-Antwort)
@@ -46,9 +48,8 @@ Deine Pamina 🤍
 # Zweite Automation: Gratis-Heft „7 Abende, 7 Sätze“ (seit 05.12.2026)
 
 Zweck: Geschenk für die Community (Community-Aufbau zuerst). Kein Verkauf in der DM – der Workshop steht auf der letzten Seite des Hefts („Schreib mir START“).
-Einrichten wie bei START: Meta Business Suite → Posteingang → Automationen → (1) „Comment to message“ und (2) „Custom keywords“ (DM/Story-Antwort).
-Schlüsselwörter: ABEND · Abend · abend · ABEND! · Abend!
-PDF: `Claude outputs/7-abende-7-saetze.pdf` (10 Seiten). Pamina stellt es online (Link-Seite oder Google Drive „Jeder mit dem Link“) und setzt den Link selbst ein.
+Verschickt wie START über `scripts/antworten.py`.
+PDF: `Claude outputs/7-abende-7-saetze.pdf` (10 Seiten), online in Google Drive („Jeder mit dem Link“), Link in `ANTWORT_LINK_ABEND`.
 
 ## Nachricht (DM und Story-Antwort)
 

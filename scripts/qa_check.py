@@ -86,7 +86,7 @@ NAMES_FILE = ROOT / "data" / "private" / "forbidden-names.txt"  # privat, nicht 
 
 
 def name_in(name, low):
-    """Name als ganzes Wort (sonst trifft „TAC“ auch „Tacker“)."""
+    """Name als ganzes Wort (sonst trifft „ABS“ auch „Absender“)."""
     return re.search(r"(?<!\w)" + re.escape(name.lower()) + r"(?!\w)", low) is not None
 
 
@@ -243,18 +243,36 @@ def check_video_prompt(R, g, b, label="", strict=False, fire_strict=True):
 
 def people_words(p):
     """Verbotene Menschen-Wörter. Mit der wörtlichen FIGURE-Beschreibung sind „woman“, „her hands“ erlaubt,
-    Gesichter, Kinder und weitere Personen nie."""
+    Gesichter, ganze Kinder und weitere Personen nie. Seit 07.12.2026 erlaubt: Kinderhände, -beine, -füsse
+    (z. B. „a child's small hands“), dann muss „no faces“ im Prompt stehen."""
     low = p.lower()
     figure = any(f.lower() in low for f in (FIGURE,) + FIGURE_OLD)
     pre = strip_figures(low)
     pre = re.sub(r"\b(no|without|zero)\s+(other\s+)?(people|persons?|humans?|figures?|hands?|faces?|body\s+parts?)\b",
                  "", pre)
     pre = re.sub(r"\bface[\s-](up|down)\b", "", pre)  # „lies face up“ = aufgeschlagen, kein Gesicht
+    # Seit 07.12.2026 (Pamina): Kinderhände, -beine und -füsse dürfen ins Bild, nie ein Kindergesicht.
+    kid = (r"(?:a |the |two |small |little |young |tiny )*(?:child|children|kid|kids|toddler)(?:'s|s'|’s)?\s+"
+           r"(?:small |little |tiny |bare )*(?:hands?|fingers?|legs?|feet|foot|arms?|socks?)\b"
+           r"|(?:small |little |tiny )*(?:hands?|fingers?|legs?|feet|foot)\s+of\s+(?:a |two )?(?:small |little |young )*(?:child|children|kid|toddler)\b")
+    kid_parts = re.search(kid, pre)
+    pre = re.sub(kid, "", pre)
+    # Hände/Arme der Frau ohne ganze Figur (nur Hände mit Ärmel, „an adult's hands“) sind erlaubt
+    adult_parts = re.search(r"\badult(?:'s|’s)?\s+(?:hands?|arms?|fingers?)\b", pre)
+    pre = re.sub(r"\b(?:an |the |two )?adult(?:'s|’s)?\s+(?:hands?|arms?|fingers?)\b", "", pre)
+    pre = re.sub(r"\b(?:never|not|no)\s+(?:the |a )?whole child\b", "", pre)
+    # Kinder-Gegenstände (keine Körperteile): „small child's mittens“, „children's sweaters“
+    pre = re.sub(r"\b(?:child|children|kid|kids)(?:'s|s'|’s)?\s+(?:small |little |wool |knitted )*(?:mittens?|gloves?|boots?|shoes?|socks?|shirts?|sweaters?|jackets?|toys?|bags?|scarf|scarves|hats?|books?|cups?|bed|beds|bedroom|room)\b", "", pre)
+    kid_no_face = re.search(r"no (?:visible )?(?:child'?s? )?faces?|faces? (?:is |are )?never visible|no child'?s? face", low)
     pre = pre.replace(IMG_FORMULA.lower(), "").replace(VID_FORMULA.lower(), "")
     words = r"people|person|woman|women|man|men|child|children|girl|boy|baby|mother|mom|face|faces|hands?|profile"
     bad = set(re.findall(rf"\b({words})\b", pre))
     if figure:
         bad -= {"woman", "hand", "hands"}
+    if kid_parts or adult_parts:  # „only hands and sleeves are visible“ ist dann ein Schutzsatz
+        bad -= {"hand", "hands"}
+    if kid_parts and not kid_no_face:
+        bad.add("Kinderhände/-füsse ohne „no faces“")
     return sorted(bad)
 
 
@@ -402,6 +420,8 @@ MONTH_HEAD = re.compile(r"(?m)^### +(\S+) · Video · Fokus ([A-DS])\s*$")
 def parse_month(text):
     text = strip_comments(text)
     m = re.search(r"(?m)^# Monats-Videos (\d{4}-\d\d)", text)
+    tm = re.search(r"(?m)^# Monats-Videos \d{4}-\d\d · Teil (\d+)", text)
+    parse_month.teil = int(tm.group(1)) if tm else 1
     heads = list(MONTH_HEAD.finditer(text))
     items = []
     for i, h in enumerate(heads):
@@ -421,12 +441,14 @@ def parse_month(text):
 def run_month_checks(text, args):
     R = Report()
     mon, items = parse_month(text)
-    g = R.group("Monats-Datei vollständig (Monat, alle 18 Video-IDs der Zuteilung)")
+    g = R.group("Monats-Datei vollständig (Monat, alle Video-IDs der Zuteilung bzw. des Teils)")
     if not mon:
         R.fail(g, "Titelzeile '# Monats-Videos 2026-12' fehlt")
     alloc = ROOT / "medien" / "videos" / (mon or "-") / "monat.json"
     if alloc.exists():
-        want = {v["id"]: v["fokus"] for v in json.loads(alloc.read_text(encoding="utf-8"))["videos"]}
+        teil = getattr(parse_month, "teil", 1)  # „# Monats-Videos 2026-12 · Teil 2“ prüft nur die Nachlieferung
+        want = {v["id"]: v["fokus"] for v in json.loads(alloc.read_text(encoding="utf-8"))["videos"]
+                if v.get("teil", 1) == teil}
         have = {it["id"]: it["fokus"] for it in items}
         for i, fk in want.items():
             if i not in have:
@@ -485,8 +507,8 @@ def run_month_checks(text, args):
     for h, ids in hg.items():
         if len(ids) > 1:
             R.fail(g, f"Hintergrund doppelt ({', '.join(ids)}): {h!r}")
-    doors = [it["id"] for it in items if it["prompt"] and DOOR_RE.search(
-        it["prompt"].replace(VID_STANDALONE, ""))]
+    doors = [it["id"] for it in items if it["prompt"] and DOOR_RE.search(re.sub(
+        r"\bno\s+(?:\w+\s+)?doors?(?:\s+in view)?\b|\bno door\b", "", it["prompt"].replace(VID_STANDALONE, ""), flags=re.I))]
     if len(doors) > 1:
         R.fail(g, f"Tür/Flur in {len(doors)} Videos ({', '.join(doors)}) – höchstens 1× pro Monat")
     seen = {}
@@ -549,6 +571,32 @@ def language_lint(text):
                 out.append(f"Satz bricht ab (endet auf „{words[-1]}“): „{sent.strip()}“")
     return out
 
+
+
+UHRZEIT_RE = re.compile(r"\b(?:[01]?\d|2[0-3]):[0-5]\d\b(?:\s*Uhr)?|\b(?:[01]?\d|2[0-3])\s+Uhr\b")
+
+
+def uhrzeiten(t):
+    """Uhrzeiten im Post-Text (21:30, 21:30 Uhr, 21 Uhr); Kommentare vorher entfernen."""
+    return list(dict.fromkeys(re.sub(r"\s*Uhr$", "", m.group(0)) for m in UHRZEIT_RE.finditer(t)))
+
+
+def nachbar_posts(slug):
+    """Post-Dateien der zwei Tage vor diesem Slot (D-Slots DMMDD-…, T-Slots Txx-…)."""
+    import datetime as dt
+    out = ROOT / "output"
+    tage = []
+    m = re.match(r"D(\d{2})(\d{2})-", slug)
+    if m:
+        try:
+            d = dt.date(2024, int(m[1]), int(m[2]))  # Schaltjahr, nur Monat/Tag zählen
+        except ValueError:
+            return []
+        tage = [f"D{(d - dt.timedelta(days=i)).strftime('%m%d')}" for i in (1, 2)]
+    m = re.match(r"T(\d{2})-", slug)
+    if m:
+        tage = [f"T{int(m[1]) - i:02d}" for i in (1, 2) if int(m[1]) - i > 0]
+    return sorted(p for t in tage for p in out.glob(f"{t}-*.md"))
 
 
 def run_checks(text, args, slug):
@@ -617,6 +665,17 @@ def run_checks(text, args, slug):
     for m in list(re.finditer(r"\S*ß\S*", content))[:5]:
         R.fail(g, f"„ß“ gefunden: {m.group(0)!r} → {m.group(0).replace('ß', 'ss')!r}")
 
+    # Uhrzeiten sparsam (Pamina, 16.12.2026): höchstens etwa jeder 5. Post, höchstens 1 pro Post,
+    # nie an zwei Tagen hintereinander. Als WARN, damit ältere Posts nicht kippen.
+    g = R.group("Uhrzeiten sparsam (höchstens 1 pro Post, nicht an aufeinanderfolgenden Tagen)")
+    zeiten = uhrzeiten(clean.get("2&3", ""))
+    if len(zeiten) > 1:
+        R.warn(g, f"{len(zeiten)} Uhrzeiten im Text ({', '.join(zeiten[:4])}) – höchstens eine, lieber Gegenstand, Satz oder Moment")
+    if zeiten:
+        vorher = [p.stem for p in nachbar_posts(slug) if uhrzeiten(strip_comments(split_sections(p.read_text(encoding="utf-8"))[0].get("2&3", "")))]
+        if vorher:
+            R.warn(g, f"Uhrzeit {zeiten[0]!r}, aber am Vortag bzw. vor zwei Tagen hatte schon {', '.join(vorher)} eine – Einstieg ohne Uhrzeit wählen")
+
     # Sprach-Lint (ersetzt keine Wort-für-Wort-Prüfung durch Agent 10, fängt aber grobe Fehler sicher ab)
     g = R.group("Sprache: keine groben Satz-, Wort- oder Satzzeichenfehler im sichtbaren Text")
     visible = "\n".join(clean.get(k, "") for k in ("2&3", "7", "11"))
@@ -673,7 +732,11 @@ def run_checks(text, args, slug):
     if not hm:
         R.fail(g, "Hook (Einblendung 1 / Slide 1) nicht gefunden")
     else:
-        n = len(sentences(hm.group(1)))
+        hook = hm.group(1)
+        first = hook.lstrip().split("\n", 1)[0]
+        if first.startswith("# "):  # Slide-Layout seit 12.12.2026: Überschrift = Hook, darunter je Satz eine Zeile
+            hook = first[2:]
+        n = len(sentences(hook))
         if n > 2 and highlight:
             R.warn(g, f"Highlight-Sequenz: Einstieg hat {n} Sätze (fester Text aus der Highlight-Basis)")
         elif n > 2:
@@ -696,6 +759,21 @@ def run_checks(text, args, slug):
             R.fail(g, f"Highlight-Sequenz braucht 2-6 Slides (gefunden: {n_sl})")
         elif not highlight and n_sl != 3:
             R.fail(g, f"Story-Sequenz braucht genau 3 Slides (gefunden: {n_sl})")
+
+    # Lesbarkeit der Slides (Pamina, 12.12.2026): ein Gedanke pro Absatz, höchstens 4 Absätze,
+    # Pflicht-/Nebensätze klein als **Hinweis:** (bzw. **Quelle:**). Als WARN, damit ältere Posts nicht kippen.
+    if fmt in ("story", "karussell"):
+        g = R.group("Lesbarkeit: ein Gedanke pro Absatz, höchstens 4 Absätze, Hinweise klein")
+        for sm in re.finditer(r"(?ms)^\*\*Slide (\d+)[^\n]*\*\*[ \t]*\n?(.*?)(?=^\*\*[^*\n]+:\*\*\s*$|^\*\*Slide |^\*\*Link-Slide|^\*\*Sticker|^<!--|\Z)", s23):
+            nr, body = sm.group(1), sm.group(2)
+            zeilen = [l.strip() for l in body.splitlines() if l.strip() and not l.strip().startswith(("<!--", "(", "**Quelle:**", "**Hinweis:**", "**Zitat:**"))]
+            for z in zeilen:
+                if len(sentences(z.lstrip("#> "))) > 1:
+                    R.warn(g, f"Slide {nr}: mehrere Sätze in einem Absatz – je Satz eine eigene Zeile: {z[:50]!r}")
+                if re.search(r"einzelfall|kein (?:ergebnis)?versprechen", z, re.I):
+                    R.warn(g, f"Slide {nr}: Hinweis „{z[:40]}“ als eigene Zeile **Hinweis:** setzen (wird klein dargestellt)")
+            if len(zeilen) > 4:
+                R.warn(g, f"Slide {nr}: {len(zeilen)} Absätze (höchstens ca. 4, sonst auf zwei Slides verteilen)")
 
     g = R.group("Zitat mit Quelle zugeordnet und als sinngemäss markiert" if typ == "Leuchtturm"
                 else "Spiegel-Hook ohne Zitat, mit Trigger")
