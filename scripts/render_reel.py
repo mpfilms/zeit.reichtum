@@ -366,8 +366,13 @@ def cover_photo(slot, day):
         r = recs.get(cid)
         if not r or not media.photo_path(r):
             continue
-        u = media.recent_feed_use(r)
-        if u and u["slot"] != slot:
+        if r.get("gesperrt") or "NICHT verwenden" in (r.get("motiv") or ""):
+            continue
+        if not media.brille_ok(r, list(recs.values())):
+            continue  # Brillen-Fotos höchstens die Hälfte der Fotos mit der Frau (Pamina 22.12.2026)
+        base = r.get("gespiegelt_von") or r["id"]  # Original und gespiegelte Kopie zählen als dasselbe Foto
+        twins = [x for x in recs.values() if (x.get("gespiegelt_von") or x["id"]) == base]
+        if any((u := media.recent_feed_use(x)) and u["slot"] != slot for x in twins):
             continue
         return r
     return None

@@ -82,3 +82,21 @@ Wenn ein Abend nicht klappt, nimm einfach den nächsten. Und wenn du magst, schr
 
 Auf mehr Zeit für dich.
 Deine Pamina 🤍
+
+---
+
+# Öffentliche Antwort unter dem Kommentar
+
+Nach der privaten Nachricht antwortet `scripts/antworten.py` zusätzlich sichtbar unter dem START- bzw. ABEND-Kommentar,
+damit die Frau weiss, wo sie nachschauen muss (wer nicht folgt, findet die Nachricht unter „Nachrichtenanfragen“).
+Die Texte wechseln der Reihe nach, nie zweimal hintereinander derselbe. Kein Link, kein Kursname, kein Stichwort.
+Braucht im Meta-Schlüssel die Berechtigung instagram_manage_comments. Eine Zeile = ein Text.
+
+## Antworten
+
+- Ist unterwegs 🤍 Schau auch in deine Nachrichtenanfragen.
+- Hab dir geschrieben 🌿 Falls du nichts siehst: bei den Anfragen nachschauen.
+- Gern 🤍 Die Nachricht ist bei dir, manchmal versteckt sie sich unter den Anfragen.
+- Schön, dass du da bist 🌿 Ich hab dir eine Nachricht geschickt.
+- Ist in deinem Postfach 🤍 Wenn du mir nicht folgst, liegt sie bei den Anfragen.
+- Danke dir 🌿 Schau in deine Nachrichten, auch bei den Anfragen.

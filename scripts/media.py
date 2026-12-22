@@ -191,6 +191,21 @@ def recent_feed_use(rec, days=FEED_PAUSE_DAYS):
     return None
 
 
+BRILLE_ANTEIL = 0.5   # Pamina 22.12.2026: Fotos, auf denen die Frau eine Brille trägt, höchstens die Hälfte
+BRILLE_FENSTER = 10   # betrachtet werden die letzten 10 Verwendungen von Fotos mit der Frau
+
+
+def brille_ok(rec, recs=None):
+    """True, wenn ein Brillen-Foto noch passt: unter den letzten Fotos mit der Frau bleibt der Brillen-Anteil ≤ 50 %."""
+    if not rec.get("brille"):
+        return True
+    recs = recs if recs is not None else read_list()
+    uses = sorted(((u.get("datum", ""), bool(r.get("brille"))) for r in recs if r.get("frau")
+                   for u in r.get("verwendet", [])), reverse=True)[:BRILLE_FENSTER - 1]
+    mit = sum(1 for _, b in uses if b) + 1
+    return mit / (len(uses) + 1) <= BRILLE_ANTEIL
+
+
 # ---------- Befehle ----------
 def cmd_init(kw, plan_woche):
     kw = norm_kw(kw)

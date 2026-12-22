@@ -568,6 +568,11 @@ def language_lint(text):
         for sent in re.split(r"(?<=[.!?:])\s+", line):
             words = re.findall(r"[A-Za-zÄÖÜäöüß]+", sent)
             if len(words) >= 2 and words[-1].lower() in DANGLING_END and sent.rstrip().endswith(("?", "!", ".")):
+                last = words[-1]
+                if last[0].isupper() or re.search(r"„" + last + r"[“\"]\W*$", sent.strip()):
+                    continue  # „ohne Aber“ (Nomen) oder ein zitiertes Wort wie „aber“ ist kein Abbruch
+                if words[-2].lower() in ("nicht", "ist", "sind", "auch") and last.lower().endswith(("einer", "eine", "eins")):
+                    continue  # „Das ist ihr Weg, nicht meiner.“: alleinstehendes Besitzwort
                 out.append(f"Satz bricht ab (endet auf „{words[-1]}“): „{sent.strip()}“")
     return out
 
