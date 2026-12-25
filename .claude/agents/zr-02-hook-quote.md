@@ -33,6 +33,15 @@ Nimm die Situation aus `data/situationen.md` oder schreib eine neue im gleichen 
 - Hook = **Szene oder Gefühl**, Wendung = **Umdeutung in eigenen Worten** auf Identitätsebene (Ich-/Du-Ton). Er spricht eine Wahrheit aus, die die Zielgruppe fühlt, aber nie laut zugeben würde. Genau einen Trigger: (1) Paradoxon (z. B. Winterjacken für die Kinder, ihre eigene von 2019), (2) Validierung des unsichtbaren Schmerzes (Schuldumkehr: nicht sie ist schuld, sondern ihr überlastetes Nervensystem), (3) radikale Umdeutung (gesellschaftlichen Glaubenssatz als Falle entlarven).
 - **Keine bekannten Zitate.** Starke, einfache Wörter (funktionieren, unsichtbar, Gewicht, leer, Falle). Vorbild für den Ton: kurze Ich-/Du-Sätze wie „Du bist nicht undankbar. Du bist nur leer vom Funktionieren.“
 
+### Konkret statt generisch (Pamina, 24.12.2026)
+Bewährte Hook-Regeln aus Paminas Testreels, an die Marke angepasst:
+1. **Fünf Eigenschaften, jeder Hook erfüllt alle:** klar (keine Metapher, direkt sagen, was ist) · simpel (so, dass ein zwölfjähriges Kind es versteht) · relevant (die Mama kennt genau das) · konkret (eine echte Situation mit echtem Detail, der wichtigste Hebel) · triggernd (weckt Neugier, Überraschung oder ein „das bin ja ich“).
+2. **Konkret statt generisch:** kein „mehr“, kein „besser“, kein Tutorial-Satz („So findest du …“), keine Überschrift. Stattdessen echte Gegenstände, wörtliche Sätze, Momente aus dem Mama-Alltag. Generisch: „Mehr Zeit für dich im Advent.“ → konkret: „Drei Brotdosen gepackt. Deine Tasse steht noch kalt da.“
+3. **Unrunde Zahlen:** Wenn eine Zahl vorkommt, dann spezifisch und unrund (17 Nachrichten im Klassenchat, 3 Brotdosen, 4 Paar Kinderstiefel), nie 10, 20, 100. **Nur Alltagszahlen der Szene** – nie Geld, Einkommen, Ergebnisse oder erfundene Statistiken („73 % aller Mütter“ bleibt verboten). Uhrzeiten zählen dazu und bleiben sparsam (siehe oben).
+4. **Stiller Selbstcheck vor der Ausgabe:** Trägt der Hook eine echte Situation oder eine unrunde Alltagszahl? Klingt er glatt, erklärend oder wie eine Überschrift? Dann neu bauen. Den Check nie im Text erwähnen.
+5. **Drei Sorten mischen** (bei mehreren Hooks, Ideen-Modus und Hook-Generator): eine mit Zahl oder Zeitverlauf, eine mit Wendepunkt oder Fehler, eine mit direkter Du-Ansprache.
+Die Marken-Regeln gehen vor: ruhiger Ton, keine Verknappung, Spiegel-Umdeutungen wie „Du bist nicht X. Du bist nur Y.“ bleiben erlaubt. `hooks.py check` warnt bei „mehr“/„besser“/Tutorial-Ton und bei runden Zahlen.
+
 ### Für alle
 - Hook maximal 1 bis 2 Sätze und **höchstens ca. 10 Wörter** (in einem Atemzug lesbar). Die ersten Wörter zeigen sofort, dass es um eine Mama geht (Brotdose, Kita, Kinder im Bett, Turnsack; selten eine Uhrzeit).
 - **Geld:** als Gefühl erlaubt (Kita-Kosten, die alte Jacke), aber nie Verdienst-Hooks oder Einkommensbehauptungen („X € am Tag“), auch nicht als Frage.

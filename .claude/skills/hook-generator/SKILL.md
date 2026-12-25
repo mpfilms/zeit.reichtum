@@ -54,6 +54,8 @@ Der Plan legt fest: **Morgen-Reel (R1) = Typ A, Abend-Reel (R2) = Typ B** (`reel
 
 **Leuchtturm**: nur Zitate aus `data/quotes.md` oder per WebSearch verifizierte (Quelle angeben, „sinngemäss"). Standard: Hook = Szene, Zitat = Wendung. Reines Zitat als Hook nur bei höchstens 1 von 4 Leuchttürmen, möglichst kurz (lieber den Kern eines Satzes). Eine moderne Brücke zum Mütteralltag gehört **nicht in den Hook**, sondern als Hand-off in Einblendung 2 (Agent 3). Ein Leuchtturm darf auch mit „Aber-nicht-so" oder „Quick-Win" eingeleitet werden („Was Seneca jeden Abend tat:"), wenn die Fortsetzung das echte Zitat bringt.
 
+**Konkret statt generisch (Pamina, 24.12.2026)** – gib Agent 2 den Abschnitt „Konkret statt generisch“ aus `.claude/agents/zr-02-hook-quote.md` mit: fünf Eigenschaften (klar, simpel, relevant, konkret, triggernd), kein „mehr“/„besser“/Tutorial-Satz, unrunde Alltagszahlen (nie Geld), stiller Selbstcheck. **Pro Batch drei Sorten mischen:** Zahl oder Zeitverlauf · Wendepunkt oder Fehler · direkte Du-Ansprache. Beim Bewerten zusätzlich **Konkretheit** (echte Situation, echtes Detail) prüfen.
+
 **Für alle**
 - Die ersten 3–5 Wörter tragen den Hook: ein starkes Bild oder eine Spannung, kein Anlauf („Heute möchte ich …").
 - Hook **höchstens ca. 10 Wörter** und 2 Sätze. Leuchtturm-Zitate dürfen knapp darüber liegen, wenn sie sich nicht sinnvoll kürzen lassen.
@@ -71,7 +73,7 @@ Ausgabe von Agent 2 pro Hook eine Zeile: `Stil | Fokus | Trigger bzw. Quelle | E
 Prüfe **jeden** Hook mit `python3 scripts/hooks.py check "<Hook>" --stil <spiegel|leuchtturm>`. Bei `FAIL` gib den Hook mit dem Grund an Agent 2 zurück und lass ihn ersetzen (höchstens 2 Runden), sonst streiche ihn. `WARN` darf bleiben, wird aber angezeigt. Melde nur als bestanden, was wirklich durchgelaufen ist.
 
 ## Bewerten und Ausgabe
-Bewerte jeden bestandenen Hook kurz selbst auf einer Skala 1–5 nach **Scroll-Stopp** (packen die ersten Wörter, ist sofort klar, dass es um eine Mama geht?), **Wiedererkennen** (fühlt sie sich ertappt, ohne beschämt zu werden?) und **Markenfit** (ruhig, tiefgründig). Sortiere nach Summe. Sag dazu, dass das eine Einschätzung ist – entscheidend sind die Messwerte.
+Bewerte jeden bestandenen Hook kurz selbst auf einer Skala 1–5 nach **Scroll-Stopp** (packen die ersten Wörter, ist sofort klar, dass es um eine Mama geht?), **Wiedererkennen** (fühlt sie sich ertappt, ohne beschämt zu werden?), **Konkretheit** (echte Situation, echtes Detail, keine Überschrift) und **Markenfit** (ruhig, tiefgründig). Sortiere nach Summe (höchstens 20). Sag dazu, dass das eine Einschätzung ist – entscheidend sind die Messwerte.
 
 Ausgabe handytauglich, nummeriert:
 ```
