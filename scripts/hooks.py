@@ -140,6 +140,15 @@ def check(hook, stil=None, box=None, skip_id=None):
     elif words > HOOK_WARN:
         hint = "Brücke in Einblendung 2 verschieben" if stil == "leuchtturm" else "kürzen"
         warns.append(f"Hook: {words} Wörter – ideal sind höchstens {HOOK_WARN} ({hint})")
+    # Konkret statt generisch (Pamina, 24.12.2026): kein „mehr“/„besser“, keine Tutorial-Sätze, unrunde Zahlen
+    # Verneintes „mehr“ ist erlaubt („nicht mehr“, „keine Kraft mehr“, „nie mehr“): höchstens 3 Wörter dazwischen, gleicher Satzteil
+    ohne_verneint = re.sub(r"\b(nicht|nichts|nie|niemand|kein(?:e[nmrs]?)?)(?:\s+\w+){0,3}?\s+mehr\b", " ", low)
+    if re.search(r"\b(mehr|besser|so geht|so wirst du|tipps?)\b", ohne_verneint):
+        warns.append("Generisch: „mehr“, „besser“ oder Tutorial-Ton – lieber eine echte Situation mit Detail")
+    for n in re.findall(r"\b\d+\b", text):
+        if len(n) >= 2 and n.endswith("0") and not re.search(rf"\b{n}\s*(uhr|:)|:\s*{n}\b", low):
+            warns.append(f"Runde Zahl {n} – unrund wirkt echter (z. B. 17 statt 20), nur Alltagszahlen, nie Geld")
+            break
     if stil == "spiegel" and re.search(r"(seneca|marc aurel|epiktet|sagte|sprach)", low):
         warns.append("Spiegel-Hooks enthalten keine bekannten Zitate")
     if box is not None:
