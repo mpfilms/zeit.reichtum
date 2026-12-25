@@ -45,6 +45,7 @@ Du bekommst die 18 Video-IDs eines Monats mit Fokus (A, B, C, D, S). Plane **18 
 - Fokus A = Morgen (frühes Licht, erster Kaffee, Fenster), B = Abend (Lampe, Kerze, Dämmerung), C = Selbstwert (etwas Schönes nur für sie: Blumen, Buch, Tee), D = Aufbruch (Weg, Tür, Horizont, Notizbuch, Laptop ohne Bildschirminhalt), S = Sonntag (Natur, Decke, Ruhe).
 - Ein Ort höchstens **zweimal im Monat**, nie zweimal mit derselben Stoff-Farbe.
 - **Jedes Video hat einen eigenen, klar beschriebenen Hintergrund** (Spalte „Hintergrund“): was hinter dem Motiv zu sehen ist – Wand (Farbe, Material), Fenster oder Ausblick, Möbel, Raumtiefe. Kein Hintergrund kommt im Monat zweimal vor, und aufeinanderfolgende Videos (V01/V02 …) spielen in verschiedenen Räumen bzw. draussen/drinnen im Wechsel. Eine Tür (Haustür, Zimmertür, Flur) höchstens **einmal im Monat** im Bild. Grund: Die Video-KI greift sonst denselben Raum wieder auf (Dez. 2026: dreimal dieselbe Tür).
+- **Pool-Fotos mit Brille** (`"brille": true` in `medien/bildliste.jsonl`, seit 22.12.2026): höchstens die Hälfte der Fotos mit der Frau, auch innerhalb einer Story-Sequenz; nie ein Foto, auf dem ihr Profil zu sehen ist.
 - **Keine Menschen ausser der Frau von hinten** (etwa jede 2. Szene, „mit der Frau“ markieren), **kein Text, keine Logos, keine Uhren mit lesbarer Zeit** (wird gespiegelt).
 - Viel ruhige Fläche oben und in der Mitte für Text (Typ B hat eine Textbox).
 - Zu jeder Szene ein **natürliches Geräusch** (Vögel, Regen, Kaminfeuer, Wind in Blättern, leises Geschirr, Meer) – keine Musik, keine Stimmen.

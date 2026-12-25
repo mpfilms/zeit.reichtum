@@ -37,6 +37,7 @@ TABLE = "auto_replies"
 TEXTE = ROOT / "data" / "meta-automation.md"
 KOMMENTAR_TAGE = 7
 NACHRICHT_STUNDEN = 24
+OEFFENTLICH_STUNDEN = 48  # sichtbare Antwort nur auf Kommentare der letzten 2 Tage
 MEDIEN_ANZAHL = 25
 
 for k in ("ANTWORT_LINK_START", "ANTWORT_LINK_ABEND"):
@@ -71,6 +72,13 @@ def lade_texte():
                 raise Fehler(f"{info['link']} fehlt (in .env bzw. als GitHub-Secret eintragen)")
             texte[(wort, art)] = text.replace(info["platzhalter"], link)
     return texte
+
+
+def lade_oeffentlich():
+    """Texte für die öffentliche Antwort unter dem Kommentar (Abschnitt „# Öffentliche Antwort …“); leer = aus."""
+    md = TEXTE.read_text(encoding="utf-8")
+    m = re.search(r"(?ms)^# Öffentliche Antwort.*?^## Antworten\s*\n(.*?)(?=^#|^---\s*$|\Z)", md)
+    return [z[2:].strip() for z in m.group(1).splitlines() if z.startswith("- ") and z[2:].strip()] if m else []
 
 
 # ---------- Stichwort erkennen ----------
@@ -168,6 +176,11 @@ def nachrichten(token, ig_id):
     return treffer
 
 
+def antworte_oeffentlich(token, comment_id, text):
+    d = graph("POST", f"{comment_id}/replies", token, message=text)
+    return {"reply_id": d.get("id")}
+
+
 def sende(page_token, page_id, empfaenger, text):
     d = graph("POST", f"{page_id}/messages", page_token, recipient=json.dumps(empfaenger),
               message=json.dumps({"text": text}), messaging_type="RESPONSE")
@@ -212,6 +225,9 @@ def main():
         return 0
 
     page_token = seiten_token(token, page_id) if a.senden else None
+    oeffentlich = lade_oeffentlich()
+    n_oeff = sum(1 for k in mem.keys if k.startswith("r:"))
+    grenze_oeff = jetzt() - datetime.timedelta(hours=OEFFENTLICH_STUNDEN)
     gesendet = fehler = 0
     for art, wort, key, empfaenger, f in faelle:
         wo = f"Kommentar unter {f['post']}" if art == "kommentar" else "Nachricht/Story-Antwort"
@@ -221,18 +237,35 @@ def main():
             kopf = f"{wort:<5} · {'Kommentar' if art == 'kommentar' else 'Nachricht/Story-Antwort'} · {um}"
         if mem.schon(key):
             print(f"  schon beantwortet: {kopf}")
-            continue
-        if not a.senden:
+        elif not a.senden:
             print(f"  würde antworten:   {kopf}")
+        else:
+            try:
+                erg = sende(page_token, page_id, empfaenger, texte[(wort, art)])
+                mem.merke(key, wort, art, f["wer"], erg)
+                gesendet += 1
+                print(f"  gesendet:          {kopf}")
+            except Fehler as e:
+                fehler += 1
+                print(f"  FEHLER:            {kopf}\n                     {e}")
+                continue
+        # sichtbare Antwort unter dem Kommentar (nur frische Kommentare, je Kommentar einmal, Texte im Wechsel)
+        rkey = "r:" + key[2:]
+        if art != "kommentar" or not oeffentlich or mem.schon(rkey) or zeit(f["zeit"]) < grenze_oeff:
+            continue
+        text = oeffentlich[n_oeff % len(oeffentlich)]
+        if not a.senden:
+            print(f"  würde öffentlich:  {kopf} → „{text}“")
+            n_oeff += 1
             continue
         try:
-            erg = sende(page_token, page_id, empfaenger, texte[(wort, art)])
-            mem.merke(key, wort, art, f["wer"], erg)
-            gesendet += 1
-            print(f"  gesendet:          {kopf}")
+            erg = antworte_oeffentlich(token, empfaenger["comment_id"], text)
+            mem.merke(rkey, wort, art, f["wer"], erg)
+            n_oeff += 1
+            print(f"  öffentlich:        {kopf}")
         except Fehler as e:
-            fehler += 1
-            print(f"  FEHLER:            {kopf}\n                     {e}")
+            # fehlt die Berechtigung (instagram_manage_comments), läuft die private Nachricht trotzdem weiter
+            print(f"  Hinweis:           öffentliche Antwort nicht möglich ({str(e)[:120]})")
     if a.senden:
         print(f"Fertig: {gesendet} gesendet, {fehler} Fehler.")
     return 1 if fehler else 0

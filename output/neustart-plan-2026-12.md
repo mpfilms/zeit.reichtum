@@ -139,3 +139,25 @@ Grundlage: Insights vom 07.12.2026 (`data/private/insights/bericht-2026-12-07.md
 | D1220-R1 | S | 2026-12-V04 (spiegel) | Frühstückstisch mit Brotdosen (Brotdosen = der Montag im Kopf) |
 
 **Schnee:** Laut Paminas Vorgabe vom 05.12. (`medien/videos/2026-12/monat.json`) sind die Schnee-Videos ab 14.12. frei (V02, V03, V08, V10, V12–V18). **Neue Videos:** 20 Stück in `output/videos-2026-12-teil2.md` (V22–V41, in 4 Paketen à 5), darunter Geschenke einpacken mit der Frau von hinten und Kinderhände beim Guetzli-Ausstechen. Hinweis: In der Videoliste stehen 2026-12-V19 bis V21, die Dateien fehlen aber.
+
+---
+
+# Woche 4: Mo 21.12. – Do 24.12.2026 (Weihnachtswoche, Plan bis Heiligabend)
+
+Pamina 21.12.: „alle Posts für diese Woche bis Donnerstag planen“; Fotos aus KW46, KW48, KW50, **links/rechts gespiegelt** (neue Pool-IDs `…-gesp`). Keine neuen Bilder. Nischen-Radar am Donnerstag 24.12.
+Regeln neu seit 16.12.: Uhrzeiten sparsam (höchstens 1 von 5 Posts, nie an zwei Tagen hintereinander). Story-Rhythmus nach `data/story-strategie.md`.
+**Heiligabend ohne Verkauf:** Die Einwand-Story rückt von Do auf **Mi 23.12.** vor; Do nur ruhige Story und ein ruhiges Reel am frühen Abend.
+Mo-Reel erst ca. 21:30 (Plan entstand am Mo 19:45). Kein Schnee-Video (V02, V03, V08, V10, V17, V39), solange Pamina keinen Schnee meldet.
+
+| Slot | Zeit | Format | Säule | Typ / Reel-Typ | Ausrichtung | Inhalt | Medien | Design | Ende / Sticker |
+|---|---|---|---|---|---|---|---|---|---|
+| D1221-R1 | Mo ~21:30 | Reel | 1 | Spiegel / A | Nurture | Wochenstart Weihnachtswoche: was noch alles „schnell“ erledigt werden muss | Video 2026-12-V26 original (Fäustlinge und Socken trocknen am Kachelofen, Dampf) | glas | Speichern |
+| D1222-SN | Di 08:30 | Story (auto) | 1 | Spiegel | Nurture | Szene am Morgen, Umfrage | Foto 2026-KW48-F15-gesp (Frühstückstisch mit Krümeln) | ohne | Umfrage |
+| D1222-R2 | Di 12:30 | Reel | 2 | Spiegel / A | Nurture | Mom-Guilt: etwas nur für sich kaufen (Christrosen) | Video 2026-12-V33 original (Hände heben Christrosen in den Korb) | ohne | Teilen |
+| D1222-R1 | Di 20:00 | Reel | 1 | Leuchtturm / A | Nurture | Die letzten Besorgungen, und wer an sie selbst denkt | Video 2026-12-V28 original (Frau mit Korb durch die Lauben) | ohne | Speichern |
+| D1222-SP | Di 20:30 | Story (von Hand) | 2 | Spiegel | Pitch | **Erfolgs-Verkaufs-Sequenz 1** (Slide 4 = Erfolg IMG_6213, zugeschnitten) | Fotos 2026-KW50-F38-gesp (Frau schreibt Karten), 2026-KW48-F08-gesp (Dachnische, Abend) | ohne | Umfrage, START, Link-Sticker |
+| D1223-SN | Mi 08:30 | Story (auto) | 1 | Spiegel | Nurture | Nachfassen: echte Reaktionen vom Di, sonst Nurture | Foto 2026-KW46-F02-gesp (Frau mit Tasse, Nebel) | glas | Emoji-Regler |
+| D1223-R1 | Mi 20:00 | Reel | 1 | Spiegel / B | Nurture | Liste zum Speichern: was zwischen den Jahren wirklich zählt | Video 2026-12-V31 original (Gutenacht-Geschichte, Kinderhand zeigt aufs Bild) | glas | Speichern |
+| D1223-SP | Mi 20:30 | Story (von Hand) | 2 | Spiegel | Nurture | **Einwand-Story** „Was hält dich ab?“ (2–3 Storys, Fragen-Sticker, ohne Link) | Foto 2026-KW50-F34-gesp (eigene Schreibecke) | glas | Fragen-Sticker |
+| D1224-SN | Do 08:30 | Story (auto) | 1 | Spiegel | Nurture | Heiligabend-Morgen, ruhig, kein Verkauf | Foto 2026-KW50-F55-gesp (Kranz, Stiefel an der Tür) | ohne | Emoji-Regler |
+| D1224-R1 | Do 16:30 | Reel | 1 | Leuchtturm / A | Nurture | Heiligabend: das kleine Licht für sich selbst | Video 2026-12-V38 original (Frau zündet Kerze in der Fensternische an) | ohne | Teilen |
